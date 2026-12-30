@@ -52,7 +52,9 @@ for i, p in enumerate(h['pops']): i in T['quiet'] or put(p, blip(70 + i), .2 + .
 put(h['strike'] - 7, swish(), .4)
 for k in (0, 5, 9): put(h['strike'] + k, noise(.12, 1500, 4200) * np.sin(np.pi * t(.12) / .12) ** .5, .4)
 put(h['wrong'] - 5, swish(.2), .4); put(h['wrong'], slap(), slam); put(h['flip'] - 4, swish(.2), .4); put(h['flip'], clap(), .4); put(h['flip'] + 3, blip(81), .28)
-for k in 'abmcde': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), hit)
+[put(T['m'] - 13 + k * 7, swish(.24), .42) for k in range(3)]; put(T['m'] + 8, lp(kick(), 1500), .45)
+[put(T[k] + 9, blip(66), .07) for k in 'ac']
+for k in 'abcde': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), hit)
 put(T['tear'] - 3, noise(.32, 1200, 9000) * np.exp(-t(.32) * 7), .45)
 for k in range(12): put(T['roll'] + k * 3, blip(74 + k), .1)
 put(T['roll'] + 38, coin(88), .3); put(T['roll'] + 41, coin(93), .3)
