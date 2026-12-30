@@ -4,9 +4,10 @@ import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, Easing} from 'rem
 import {SERIF, HAND as SANS} from './fonts';
 import {Page2, camera2, PAL, at, spr, box, rnd, boil, ring} from './Page2';
 import {Cat, Confetti, Focus, CutIn, Hand} from './Cat';
+import {HeroCat, Window, Calculator, Street, Cup, Night, BackPay, Marks18} from './Extra';
 import T from './luong.json';
 const {PAPER, INK, LIME, RED} = PAL, NIGHT = '#121212', W = 1080, H = 1920;
-const vnd = (n) => n.toLocaleString('de-DE');
+export const vnd = (n) => n.toLocaleString('de-DE');
 // handwriting is wider than print: shrink a line only when it would leave the page
 const cx2d = document.createElement('canvas').getContext('2d');
 const fit = (lines, size, max) => { cx2d.font = `800 100px ${SANS}`; const w = Math.max(...lines.map((l) => cx2d.measureText(l).width)) / 100 * 0.965; return Math.min(size, max / w); };
@@ -32,7 +33,7 @@ const Sheet = ({f, t, bg, x = 0, y = 0, rot = 0, how, children}) => {
     </div>
   );
 };
-const Words = ({f, t, text, top, size: size0, color = INK, font = SANS, left = 90, width = 880, step = 2, lh = 1.14}) => { const size = fit(text.split('\n'), size0, 905); return (
+export const Words = ({f, t, text, top, size: size0, color = INK, font = SANS, left = 90, width = 880, step = 2, lh = 1.14}) => { const size = fit(text.split('\n'), size0, 905); return (
   <div style={box(left, top, {width, color, fontFamily: font, fontWeight: font === SERIF ? 900 : 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.025em'})}>
     {text.split('\n').map((l, j, all) => <div key={j} style={{whiteSpace: 'nowrap'}}>{l.split(' ').map((w, k) => {
       const n = all.slice(0, j).join(' ').split(' ').filter(Boolean).length + k, q = rnd(n * 5.3 + text.length), s = spr(f, t + n * step + (q - 0.5) * 2.4, 9 + q * 4, 170 + q * 90), tw = (rnd(n * 2.9 + text.length) - 0.5) * 3;
@@ -40,7 +41,7 @@ const Words = ({f, t, text, top, size: size0, color = INK, font = SANS, left = 9
     })}</div>)}
   </div>
 ); };
-const Chat = ({f, t, text, top, bg = LIME, fg = INK, right = 110, left, size = 54}) => {
+export const Chat = ({f, t, text, top, bg = LIME, fg = INK, right = 110, left, size = 54}) => {
   if (f < t) return null;
   const s = spr(f, t, 10, 220);
   return <div style={{position: 'absolute', ...(left === undefined ? {right} : {left}), top, transformOrigin: left === undefined ? '100% 100%' : '0% 100%', transform: `scale(${s}) rotate(${(1 - s) * 16 - 2 + boil(f, 5, 0.4)}deg)`, background: bg, color: fg, border: `5px solid ${INK}`, borderRadius: left === undefined ? '44px 44px 8px 44px' : '44px 44px 44px 8px', fontFamily: SANS, fontWeight: 800, fontSize: size, lineHeight: 1.15, padding: '18px 36px 24px', letterSpacing: '-0.025em', whiteSpace: 'nowrap'}}>{text}</div>;
@@ -114,6 +115,7 @@ const Wage = ({f, copy}) => {
         : <Words f={f} t={T.line} text="Đó là vùng IV. 18K còn thấp hơn nữa." top={715} size={46} color="#fff" step={1} />}
       <Hand f={f} k={2}>{copy.zones.map(([z, v], i) => <Stack key={z} f={f} i={i} zone={z} value={v} />)}</Hand>
       <Hopper f={f} zones={copy.zones} />
+      {f >= land + 8 && f < T.line - 12 && <div style={box(590, 800, {background: RED, color: '#fff', border: `5px solid #fff`, fontFamily: SANS, fontWeight: 800, fontSize: 60, padding: '6px 26px 14px', letterSpacing: '-0.03em', whiteSpace: 'nowrap', transform: `scale(${spr(f, land + 8, 8, 200)}) rotate(4deg)`})}>tăng {vnd(copy.zones[0][1] - copy.before)}đ</div>}
       {len > 0 && <>
         <div style={box(70, BASE - 18000 * PX - 5, {width: 900 * len, height: 0, borderTop: `11px dashed ${RED}`})} />
         <div style={box(596, BASE - 18000 * PX + 22, {transformOrigin: '50% 0%', transform: `scale(${spr(f, T.line + 8, 9, 220)}) rotate(-3deg)`, background: RED, color: '#fff', border: `5px solid ${INK}`, fontFamily: SANS, fontWeight: 800, fontSize: 56, padding: '10px 28px 16px', letterSpacing: '-0.03em', whiteSpace: 'nowrap'})}>18K ở đây nè</div>
@@ -140,7 +142,7 @@ const Slip = ({f, t, x, rot, head, rate, color}) => {
     </div>
   );
 };
-const Bill = ({x, y, r, s = 1, flap}) => <svg width={190} height={110} viewBox="0 0 190 110" style={box(x - 95, y - 55, {overflow: 'visible', transform: `rotate(${r}deg) scale(${s})`})}>
+export const Bill = ({x, y, r, s = 1, flap}) => <svg width={190} height={110} viewBox="0 0 190 110" style={box(x - 95, y - 55, {overflow: 'visible', transform: `rotate(${r}deg) scale(${s})`})}>
   {[-1, 1].map((k) => <path key={k} d="M0 0 C26 -46 74 -40 84 -16 C66 -16 60 -6 60 4 C44 -2 34 6 28 16 C18 12 8 10 0 0Z" fill="#fff" stroke={INK} strokeWidth={6} transform={`translate(${95 + k * 66} 34) scale(${k} ${1}) rotate(${flap * 34})`} />)}
   <rect x={26} y={20} width={138} height={72} rx={8} fill={LIME} stroke={INK} strokeWidth={7} /><circle cx={95} cy={56} r={20} fill="none" stroke={INK} strokeWidth={6} /><path d="M42 38 h16 M132 74 h16" stroke={INK} strokeWidth={6} /></svg>;
 const Miss = ({f, copy}) => {
@@ -156,6 +158,7 @@ const Miss = ({f, copy}) => {
         <span style={{display: 'inline-block', background: PAPER, padding: '0 14px 4px', fontSize: 60, letterSpacing: '-0.03em', whiteSpace: 'nowrap'}}>Làm {n} ca là mất</span><br />
         <span style={{display: 'inline-block', background: LIME, border: `6px solid ${INK}`, padding: '0 20px 12px', fontSize: 106, lineHeight: 1.15, letterSpacing: '-0.05em', whiteSpace: 'nowrap', transformOrigin: '0 50%', transform: `scale(${1 + k})`}}>{vnd(gap * n)}đ</span></div>}
       <Cat f={f} x={232 - ring(f - T.m - 8, 20, 0.8, 5)} y={1600} s={0.88} walk={f < T.m + 8 ? f - T.m + 30 : 0} keys={[{t: 0, mood: 'mad', arms: [[30, 20], [96, -10]], look: [-0.9, 0.1], lean: -13}, {t: T.m + 13, mood: 'think', arms: [[14, 10], [44, 110]], look: [0.1, -1.2], lean: 3}, {t: T.m + 32, mood: 'think', arms: [[14, 10], [44, 118]], look: [1.1, -1.1], lean: 6}, {t: T.miss + 2, mood: 'mad', arms: [[54, -100], [54, -100]], look: [0.5, -0.8], lean: -3}, {t: T.twenty + 2, mood: 'wow', arms: [[118, 20], [108, 20]], look: [1.1, -0.3], lean: -8}, {t: T.twenty + 26, mood: 'cry', arms: [[58, 100], [122, 14]], look: [0.8, -0.9], lean: 8}, {t: T.twenty + 52, mood: 'cry', arms: [[60, 118], [60, 118]], look: [0, 0.8], lean: -2}]} />
+      <Calculator f={f} n={n} gap={gap} />
       <CutIn f={f} a={T.miss + 9} b={T.twenty - 5} y={1330} mood="mad" />
     </>
   );
@@ -187,7 +190,7 @@ const Place = ({f}) => {
       <Words f={f} t={T.hop + 8} text="không phải chỗ trọ." top={426} size={92} color={INK} />
       <div style={box(-60, 1400, {width: 1200, height: 8, background: INK})} />
       {[[60, 640, 1], [640, 590, 0.8]].map(([cx, cy, cs], k) => <svg key={k} width={260} height={110} viewBox="0 0 260 110" style={box(cx + (f - T.c) * (0.6 + k * 0.4), cy, {transform: `scale(${cs * spr(f, T.c + 6 + k * 4, 11, 160)})`})}><path d="M40 96 a34 34 0 0 1 8 -66 a52 52 0 0 1 96 -8 a42 42 0 0 1 62 32 a24 24 0 0 1 4 42z" fill="#F0604A" stroke={INK} strokeWidth={6} /></svg>)}
-      <Hand f={f} k={4}><Building x={90} w={310} h={340} kind="room" name="chỗ trọ" f={f} t={T.c + 4} dim={p > 0.5} />
+      <Hand f={f} k={4}><Street f={f} /><Building x={90} w={310} h={340} kind="room" name="chỗ trọ" f={f} t={T.c + 4} dim={p > 0.5} />
       <Building x={500} w={430} h={360} kind="shop" name="chỗ làm" f={f} t={T.c + 8} /></Hand>
       <svg width={170} height={230} viewBox="0 0 170 230" style={box(x - 85, y - 230, {transformOrigin: '50% 100%', transform: `rotate(${Math.sin(p * Math.PI * 2) * -20}deg) scale(${1 + sq * 0.6}, ${1 - sq})`})}><path d="M85 222 C40 150 12 122 12 82 A73 73 0 0 1 158 82 C158 122 130 150 85 222Z" fill={LIME} stroke={INK} strokeWidth={9} /><circle cx={85} cy={82} r={27} fill={INK} /></svg>
       <Cat f={f} x={250 + 580 * at(f, T.hop + 9, T.hop + 40, 0, 1, Easing.bezier(0.5, 0, 0.35, 1.06))} y={1408 - (1 - spr(f, T.c + 12, 11, 170)) * -500} s={0.58} walk={f > T.hop + 9 && f < T.hop + 38 ? f - T.hop - 9 : 0} keys={[{t: 0, mood: 'think', arms: [[14, 10], [44, 112]], look: [0, -1.2]}, {t: T.hop + 1, mood: 'wow', arms: [[40, 20], [40, 20]], look: [1, -1.1], lean: -9}, {t: T.hop + 10, mood: 'happy', arms: [[34, 30], [60, 20]], look: [1, 0], lean: 12}, {t: T.hop + 39, mood: 'happy', arms: [[16, 10], [130, 12]], look: [-0.3, 0], lean: -5}, {t: T.hop + 56, mood: 'happy', arms: [[60, 40], [16, 8]], look: [-0.5, 0.8], lean: -6}]} />
@@ -217,6 +220,7 @@ const Contract = ({f}) => {
       <Words f={f} t={T.d} text={'Nhớ hỏi hợp đồng nha,'} top={170} size={82} />
       <Words f={f} t={T.d + 14} text={'vì mức này dành cho\nngười làm theo\nhợp đồng lao động.'} top={290} size={92} />
       <Cat f={f} x={195 - (1 - spr(f, T.d + 14, 10, 90, 1)) * 480} y={1720} s={0.78} keys={[{t: 0, mood: 'think', arms: [[14, 10], [46, 108]], look: [0.6, -0.9], lean: 5}, ...T.ticks.map((t, i) => ({t: t + 1, mood: i === 2 ? 'ok' : 'think', arms: [[14, 10], [[70, 30], [62, 34], [54, 36]][i]], look: [0.7, -1.1 + i * 0.25], lean: [2, 6, 3][i]})), {t: T.sign + 2, mood: 'ok', arms: [[20, 30], [20, 30]], look: [1.1, -0.5], lean: 9}, {t: T.sign + 30, mood: 'happy', arms: [[14, 10], [128, 12]], look: [0.6, 0], lean: -5}]} />
+      <Cup f={f} />
       <Chat f={f} t={T.sign + 34} text="hỏi trước, đừng ngại nha" top={1470} left={385} size={46} />
     </>
   );
@@ -227,11 +231,12 @@ const End = ({f, copy}) => {
   return (
     <>
       <div style={{position: 'absolute', inset: -90, ...dots('rgba(23,21,15,.16)', 30), transform: `rotate(12deg) translate(${f % 30}px, 0)`}} />
+      <Marks18 f={f} />
       <Focus f={f} a={T.e} b={T.alo + 14} cx={540} cy={600} r={520} color={INK} />
       <div style={box(0, 210, {width: W, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 420, lineHeight: 1, color: INK, letterSpacing: '-0.03em', fontFeatureSettings: '"lnum"', transform: `scale(${slam * (1 + sq)}, ${slam * (1 - sq)})`})}>18K?</div>
       <div style={box(0, 700, {width: W, display: 'flex', justifyContent: 'center'})}><div style={{opacity: Math.min(1, a * 4), transform: `scale(${a}) rotate(${-5 + (1 - a) * 30}deg)`, background: RED, color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 168, lineHeight: 1.15, padding: '18px 48px 34px', letterSpacing: '-0.04em', whiteSpace: 'nowrap', boxShadow: `14px 16px 0 ${INK}`}}>Ủa alo{[0, 1, 2].map((k) => <span key={k} style={{display: 'inline-block', transformOrigin: '50% 90%', transform: `rotate(${ring(f - T.alo - 4 - k * 3, 28, 0.7, 12) + boil(f, k, 3)}deg) translateY(${-Math.abs(ring(f - T.alo - 4 - k * 3, 40, 0.5, 9))}px)`}}>?</span>)}</div></div>
       <Words f={f} t={T.src - 6} text={'Thấp hơn mọi vùng.\nHỏi lại lương liền nha!'} top={1040} size={84} step={1} />
-      <div style={box(90, 1330, {width: 640, borderTop: `6px solid ${INK}`, paddingTop: 22, color: INK, fontFamily: SANS, fontWeight: 500, whiteSpace: 'nowrap', fontSize: 34, lineHeight: 1.35, opacity: at(f, T.src + 2, T.src + 8, 0, 1), transform: `translateY(${at(f, T.src + 2, T.src + 12, 40, 0, Easing.out(Easing.cubic))}px)`})}>Nguồn: Nghị định 399/2026/NĐ-CP<br />Hiệu lực từ 1/1/2027. Tin 18K là ví dụ.</div>
+      <div style={box(90, 1330, {width: 640, borderTop: `6px solid ${INK}`, paddingTop: 22, color: INK, fontFamily: SANS, fontWeight: 500, whiteSpace: 'nowrap', fontSize: 32, lineHeight: 1.35, opacity: at(f, T.src + 2, T.src + 8, 0, 1), transform: `translateY(${at(f, T.src + 2, T.src + 12, 40, 0, Easing.out(Easing.cubic))}px)`})}>Nguồn: Nghị định 399/2026 và 283/2026,<br />Bộ luật Lao động 2019 (Điều 98).<br />Mức mới từ 1/1/2027. Tin 18K là ví dụ.</div>
       <Cat f={f} x={898} y={1625 + (1 - spr(f, T.src + 2, 9, 110, 1)) * 700} s={0.6} phone keys={[{t: 0, mood: 'mad', arms: [[52, -100], [96, 30]], look: [-0.7, -0.9], lean: -6}, {t: T.src + 22, mood: 'mad', arms: [[52, -100], [122, 6]], look: [0.9, -0.2], lean: 7}, {t: T.src + 46, mood: 'happy', arms: [[60, 30], [120, 10]], look: [-0.6, -0.4], lean: -5}, {t: T.src + 78, mood: 'happy', arms: [[126, 10], [124, 10]], look: [0, 0], lean: 3}]} />
     </>
   );
@@ -240,21 +245,23 @@ export const Luong = (copy) => {
   const f = useCurrentFrame(), drop = spr(f, T.loop, 15, 120, 0.8), over = f >= T.loop + 26;
   return (
     <AbsoluteFill style={{background: '#E3DDCF', overflow: 'hidden'}}>
-      {f < T.a + 1 && <AbsoluteFill style={camera2(f)}><Page2 f={f} copy={copy} /></AbsoluteFill>}
+      {f < T.a + 1 && <AbsoluteFill style={camera2(f)}><Page2 f={f} copy={copy} hero={<HeroCat f={f} />} /></AbsoluteFill>}
       {f < T.b + 1 && <Sheet f={f} t={T.a} bg={LIME} y={2000} rot={8}>
         <Words f={f} t={T.a} text={'Từ 1/1/2027, nhà nước\nnâng mức lương thấp\nnhất cho mỗi giờ làm.'} top={180} size={82} />
         <svg width={1300} height={1300} viewBox="-650 -650 1300 1300" style={box(-320, 260, {opacity: 0.16, transform: `rotate(${f * 0.5}deg) scale(${1.5 * spr(f, T.tear, 20, 60)})`})}>{Array.from({length: 14}, (_, k) => <polygon key={k} points="0,0 -62,-650 62,-650" fill={INK} transform={`rotate(${k * 360 / 14})`} />)}</svg>
-        <Hand f={f} k={1}><Calendar f={f} /><div style={box(-60, 1436, {width: 1200, height: 8, background: INK})} /></Hand>
+        <Hand f={f} k={1}><Window f={f} /><Calendar f={f} /><div style={box(-60, 1436, {width: 1200, height: 8, background: INK})} /></Hand>
         <NewYear f={f} />
         <Words f={f} t={T.tear + 27} text={'Chủ không được trả thấp hơn.'} top={1476} size={62} step={2} />
         <Confetti f={f} t={T.tear + 4} x={800} y={1080} colors={[RED, '#fff', PAPER, INK]} />
       </Sheet>}
       {f < T.m + 10 && <Sheet f={f} t={T.b} bg={NIGHT} how="swing"><Wage f={f} copy={copy} /></Sheet>}
       {f < T.c + 1 && <Sheet f={f} t={T.m} bg={PAPER} how="pull"><Miss f={f} copy={copy} /></Sheet>}
-      {f < T.d + 1 && <Sheet f={f} t={T.c} bg={RED} y={-2000} rot={-6}><Place f={f} /></Sheet>}
-      {f < T.e + 1 && <Sheet f={f} t={T.d} bg={PAPER} x={-1200} rot={7}><Contract f={f} /></Sheet>}
+      {f < T.n + 1 && <Sheet f={f} t={T.c} bg={RED} y={-2000} rot={-6}><Place f={f} /></Sheet>}
+      {f >= T.n - 9 && f < T.d + 1 && <Sheet f={f} t={T.n} bg={NIGHT} how="swing"><Night f={f} copy={copy} /></Sheet>}
+      {f < T.r + 1 && <Sheet f={f} t={T.d} bg={PAPER} x={-1200} rot={7}><Contract f={f} /></Sheet>}
+      {f >= T.r - 9 && f < T.e + 1 && <Sheet f={f} t={T.r} bg={RED} x={1200} rot={6}><BackPay f={f} copy={copy} /></Sheet>}
       {!over && <Sheet f={f} t={T.e} bg={LIME} y={2000} rot={-8}><End f={f} copy={copy} /></Sheet>}
-      {f >= T.loop && <AbsoluteFill style={over ? {} : {transform: `translateY(${(1 - drop) * -H * 1.1}px) rotate(${(1 - drop) * -7}deg)`}}><Page2 f={0} copy={copy} /></AbsoluteFill>}
+      {f >= T.loop && <AbsoluteFill style={over ? {} : {transform: `translateY(${(1 - drop) * -H * 1.1}px) rotate(${(1 - drop) * -7}deg)`}}><Page2 f={0} copy={copy} hero={<HeroCat f={0} />} /></AbsoluteFill>}
       <Audio src={staticFile('sound3.wav')} />
     </AbsoluteFill>
   );

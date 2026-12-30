@@ -54,7 +54,7 @@ for k in (0, 5, 9): put(h['strike'] + k, noise(.12, 1500, 4200) * np.sin(np.pi *
 put(h['wrong'] - 5, swish(.2), .4); put(h['wrong'], slap(), slam); put(h['flip'] - 4, swish(.2), .4); put(h['flip'], clap(), .4); put(h['flip'] + 3, blip(81), .28)
 [put(T['m'] - 13 + k * 7, swish(.24), .42) for k in range(3)]; put(T['m'] + 8, lp(kick(), 1500), .45)
 [put(T[k] + 9, blip(66), .07) for k in 'ac']
-for k in 'abcde': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), hit)
+for k in 'abcdenr': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), hit)
 put(T['tear'] - 3, noise(.32, 1200, 9000) * np.exp(-t(.32) * 7), .45)
 for k in range(12): put(T['roll'] + k * 3, blip(74 + k), .1)
 put(T['roll'] + 38, coin(88), .3); put(T['roll'] + 41, coin(93), .3)
@@ -73,5 +73,10 @@ put(T['miss'] + 6, swish(.25), .5); put(T['miss'] + 14, rim(), .4); put(T['twent
 [put(T['line'] - 14 + k * 9, blip(79 - 2 * k), .17) for k in range(3)]
 [put(T['hop'] + 6 + k * 5, lp(kick(), 900), .22) for k in range(7)]
 [put(k, noise(.09, 1500, 4800) * np.exp(-t(.09) * 30), .3) for k in T['ticks']]
+# ca đêm: đồng hồ tích tắc, rồi +30%; trả bù: ngăn kéo bật ra, tiền bay về
+[put(T['n'] + 14 + k * 7.5, lp(rim(), 2600), (.2, .13)[k % 2], (-.2, .2)[k % 2]) for k in range(9)]; put(T['plus'], swish(.3), .35); put(T['plus'] + 22, coin(88), .28); put(T['plus'] + 25, coin(95), .26)
+put(T['till'], coin(84), .3); put(T['till'] + 3, coin(91), .3); put(T['till'] + 1, clap(), .3); [put(T['till'] + 10 + k * 4, coin(76 + k), .08, (-.4, .4)[k % 2]) for k in range(9)]
+[put(k, blip(74 + 3 * i), .2) for i, k in enumerate(T['keep'])]
+put(h['strike'] - 10, blip(69), .25); put(h['strike'] + 21, lp(kick(), 1500), .4)
 m = np.tanh(m * 1.15); m *= .84 / abs(m).max(); e = int(.02 * SR); m[-e:] *= np.linspace(1, 0, e)[:, None]
 w = wave.open('public/sound3.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype('<i2').tobytes()); w.close()

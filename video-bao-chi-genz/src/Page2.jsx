@@ -20,15 +20,15 @@ export const ring = (d, amp, w = 1.9, tau = 5) => (d < 0 ? 0 : amp * Math.exp(-d
 const SEG = [[130, 742, 330, 660, 560, 700, 950, 640], [950, 640, 760, 720, 420, 730, 180, 800], [180, 800, 420, 760, 700, 760, 940, 730]];
 const PTS = SEG.flatMap((s) => Array.from({length: 41}, (_, i) => { const t = i / 40, u = 1 - t, b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]; return [0, 1].map((k) => b.reduce((a, c, j) => a + c * s[j * 2 + k], 0)); }));
 const LEN = PTS.reduce((a, p, i) => (a.push(i ? a[i - 1] + Math.hypot(p[0] - PTS[i - 1][0], p[1] - PTS[i - 1][1]) : 0), a), []);
-const tip = (p) => { const L = p * LEN.at(-1), i = Math.max(1, LEN.findIndex((v) => v >= L)), k = (L - LEN[i - 1]) / (LEN[i] - LEN[i - 1] || 1); return [0, 1].map((c) => PTS[i - 1][c] + (PTS[i][c] - PTS[i - 1][c]) * k); };
+export const tip = (p) => { const L = p * LEN.at(-1), i = Math.max(1, LEN.findIndex((v) => v >= L)), k = (L - LEN[i - 1]) / (LEN[i] - LEN[i - 1] || 1); return [0, 1].map((c) => PTS[i - 1][c] + (PTS[i][c] - PTS[i - 1][c]) * k); };
 const SW = H2.strike, END = H2.strike + 12, HIT = H2.wrong;
-const ink = (f) => interpolate(f, [SW, SW + 4, SW + 5, SW + 8, SW + 9, END], [0, 0.34, 0.36, 0.67, 0.69, 1], cl);  // three strokes, a breath between them
+export const ink = (f) => interpolate(f, [SW, SW + 4, SW + 5, SW + 8, SW + 9, END], [0, 0.34, 0.36, 0.67, 0.69, 1], cl);  // three strokes, a breath between them
 
 const SAY = [['share liền!', 800, 1160, 64, 0], ['gấp gấp!', 236, 1120, 60, 1], ['chuyển 10 người!', 760, 1330, 58, 2], ['hot!!!', 214, 1330, 80, 0], ['xem ngay!', 850, 1500, 66, 1], ['trời ơi!!', 250, 1540, 72, 2], ['sắp bị xóa!', 760, 1680, 66, 0], ['share đi!', 230, 1740, 74, 1], ['nhanh lên!', 560, 1800, 78, 2], ['100% thật!', 330, 1230, 74, 0], ['tin nóng!', 700, 1420, 88, 1], ['share share!', 380, 1420, 84, 2], ['ai cũng share!', 560, 1590, 82, 0], ['GẤP!!!', 540, 1270, 132, 1]];
 const SKIN = [['#fff', INK], [RED, '#fff'], [INK, '#fff']];
 const FROM = [400, 1330];
-const Bubble = ({f, i, say}) => {
-  const [t0_, x, y, size, k] = SAY[i], t = say?.[i] ?? t0_, t0 = H2.pops[i];
+const Bubble = ({f, i, say, spot}) => {
+  const [t0_, x0, y0, size, k] = SAY[i], [x, y] = spot?.[i] ?? [x0, y0], t = say?.[i] ?? t0_, t0 = H2.pops[i];
   if (f < t0 || (say && !say[i])) return null;
   const p = at(f, t0, t0 + 8, 0, 1, Easing.out(Easing.cubic)), s = spr(f, t0, 9, 190), d = Math.max(0, f - HIT);
   const dx = x - 540, dy = y - 1290, r = Math.hypot(dx, dy) || 1, v = 30 + 16 * rnd(i + 3);
@@ -89,7 +89,7 @@ const Burst = ({f}) => {
 };
 const Bars = ({x, y, w, n, seed}) => Array.from({length: n}, (_, i) => <div key={i} style={box(x, y + i * 27, {height: 9, width: w * (i % 6 === 5 ? 0.55 : 0.9 + 0.1 * Math.abs(Math.sin(i * 7.3 + seed))), background: INK, opacity: 0.6})} />);
 
-export const Page2 = ({f, copy}) => (
+export const Page2 = ({f, copy, hero}) => (
   <div style={{position: 'absolute', width: W, height: H, background: PAPER, color: INK, overflow: 'hidden'}}>
     <div style={box(84, 128, {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 74, lineHeight: 1.1})}>{MASTHEAD}</div>
     <div style={box(84, 226, {width: 912, height: 14, borderTop: `7px solid ${INK}`, borderBottom: `2px solid ${INK}`})} />
@@ -100,8 +100,8 @@ export const Page2 = ({f, copy}) => (
     <Head f={f} copy={copy} />
     <svg width={W} height={H} style={box(0, 0)}><polyline points={PTS.map((p) => p.join(',')).join(' ')} fill="none" stroke={RED} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ink(f)} opacity={ink(f) > 0 ? 1 : 0} /></svg>
     <Phone f={f} />
-    {SAY.map((_, i) => <Bubble key={i} f={f} i={i} say={copy.say} />)}
-    <Burst f={f} /><Hand f={f} /><Verdict f={f} copy={copy} />
+    {SAY.map((_, i) => <Bubble key={i} f={f} i={i} say={copy.say} spot={copy.spot} />)}
+    <Burst f={f} />{hero ? null : <Hand f={f} />}<Verdict f={f} copy={copy} />{hero}
     <Img src={staticFile('grain.png')} style={box(0, 0, {width: W, height: H, mixBlendMode: 'multiply', opacity: 0.5})} />
   </div>
 );

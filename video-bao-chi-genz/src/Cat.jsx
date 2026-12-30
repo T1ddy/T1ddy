@@ -26,7 +26,7 @@ const Eyes = ({f, mood, o, look}) => {
   const [dx, dy] = look.map((q) => Math.max(-1.2, Math.min(1.2, q)) * 13), w = mood === 'cry' ? boil(f, 30, 1.6) : 0;
   return EYES.map((cx, k) => {
     const side = k ? 1 : -1;
-    if (o < 0.5) return <path key={k} d={`M${cx - 20} ${EY + 3} h40`} stroke={INK} strokeWidth={10} />;
+    if (o < 0.5 || mood === 'sleepy') return <path key={k} d={`M${cx - 20} ${EY + 3} h40`} stroke={INK} strokeWidth={10} />;
     if (mood === 'happy') return <path key={k} d={`M${cx - 23} ${EY + 10} Q${cx} ${EY - 26} ${cx + 23} ${EY + 10}`} fill="none" stroke={INK} strokeWidth={12} />;
     if (mood === 'mad') return <g key={k}><path d={`M${cx - side * 23} ${EY - 2} L${cx + side * 23} ${EY - 18} Q${cx + side * 26} ${EY + 18} ${cx} ${EY + 18} Q${cx - side * 22} ${EY + 16} ${cx - side * 23} ${EY - 2}Z`} fill={INK} /><circle cx={cx - 6} cy={EY + 2} r={4.5} fill="#fff" /></g>;
     const [rx, ry] = {wow: [28, 32], cry: [27, 26]}[mood] ?? [26, 22];
@@ -38,6 +38,7 @@ const MOUTH = {
   happy: <><path d="M116 380 Q134 390 150 380 Q166 390 184 380 Q182 416 150 416 Q118 416 116 380Z" fill={INK} stroke={INK} strokeWidth={8} /><path d="M132 408 Q150 392 168 408 Q150 418 132 408Z" fill={GREY} /></>,
   wow: <ellipse cx={150} cy={396} rx={12} ry={15} fill={INK} />,
   mad: <><path d="M114 402 Q132 380 150 390 Q168 380 186 402" fill="none" stroke={INK} strokeWidth={10} /><path d="M126 391 l7 15 l8 -16z" fill="#fff" stroke={INK} strokeWidth={5} /></>,
+  sleepy: <ellipse cx={150} cy={397} rx={14} ry={12} fill={INK} />,
   think: <path d="M134 394 Q150 382 170 390" fill="none" stroke={INK} strokeWidth={9} />,
 };
 // manga marks beside the head, black and white
@@ -47,6 +48,7 @@ const Marks = ({f, mood}) => {
     {[-1, 1].map((k) => { const u = (f * 1.4 + (k > 0 ? 12 : 0)) % 26; return <g key={k} transform={`translate(${150 + k * (188 + u * 1.6)} ${206 - u * 2.6}) scale(${0.5 + u / 30})`} opacity={1 - u / 30}><circle r={17} fill="#fff" {...st} /><circle cx={-k * 17} cy={12} r={10} fill="#fff" {...st} /></g>; })}</>; }
   if (mood === 'wow') return <>{[-40, -20, 0, 20, 40].map((a, k) => <path key={k} d={`M0 -${186 + 8 * rnd(Math.floor(f / 2) + k)} L-8 -${246 + 12 * rnd(Math.floor(f / 2) + k + 9)} L8 -248Z`} fill="#fff" {...st} strokeWidth={6} transform={`translate(150 330) rotate(${a})`} />)}<path d="M300 226 q-17 27 0 34 q17 -7 0 -34z" fill="#fff" {...st} strokeWidth={6} transform={`translate(0 ${(f * 1.3) % 18})`} /></>;
   if (mood === 'cry') return <>{[-1, 1].map((k) => [0, 1].map((j) => { const u = (f * 1.3 + j * 11 + (k > 0 ? 5 : 0)) % 22; return <path key={`${k}${j}`} d="M0 -16 q-15 24 0 29 q15 -5 0 -29z" fill="#fff" {...st} strokeWidth={6} opacity={Math.min(1, (22 - u) / 6)} transform={`translate(${150 + k * (128 + u * 4.4)} ${330 - u * 6 + u * u * 0.36}) rotate(${k * (60 - u * 4)}) scale(1.15)`} />; }))}</>;
+  if (mood === 'sleepy') return <>{[0, 1, 2].map((k) => { const u = ((f * 0.7 + k * 14) % 42) / 42; return <path key={k} d="M-13 -13 H13 L-13 13 H13" fill="none" stroke="#fff" strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" opacity={Math.min(1, (1 - u) * 3, u * 6)} transform={`translate(${318 + u * 80 + Math.sin(u * 9) * 10} ${190 - u * 130}) scale(${0.6 + u}) rotate(${-12 + u * 20})`} />; })}</>;
   if (mood === 'think') return <g transform={`translate(330 146) scale(${p})`}>{[0, 1, 2].map((k) => <circle key={k} cx={k * 28 - 20} cy={(f / 7 | 0) % 4 === k ? -9 : 0} r={9} fill={INK} stroke="#fff" strokeWidth={5} />)}</g>;
   if (mood === 'happy') return <>{[[-64, 176, 1], [366, 150, 1.2], [388, 232, 0.7]].map(([x, y, k], i) => { const q = 0.55 + 0.45 * Math.sin(f * 0.42 + i * 2.1); return <path key={i} d="M0 -26 Q4 -4 26 0 Q4 4 0 26 Q-4 4 -26 0 Q-4 -4 0 -26Z" fill="#fff" {...st} strokeWidth={6} transform={`translate(${x} ${y}) scale(${k * q}) rotate(${Math.sin(f / 8 + i) * 14})`} />; })}</>;
   return null;
@@ -55,7 +57,7 @@ export const Cat = ({f: f1, x, y, s = 1, rot = 0, keys, walk: walk1 = 0, flip = 
   const f = f1 - (f1 % 2), walk = walk1 - (walk1 % 2);   // drawn on twos, like cel animation
   const pose = act(f, keys), {mood, look, lean, dip, since} = pose, prev = act(f - 4, keys), arms = [[pose.a[0], pose.a[1]], [pose.a[2], pose.a[3]]];
   const [lx, ly] = [Math.max(-1.3, Math.min(1.3, look[0])), Math.max(-1.3, Math.min(1.3, look[1]))], drag = lean - prev.lean;   // the head turns with the look and trails the body
-  const blink = (f % 74 < 4 || f % 74 === 10 || since < 2) && mood !== 'wow' && mood !== 'happy' && mood !== 'cry', ph = walk * 0.62, bob = walk ? -Math.abs(Math.cos(ph)) * 13 : Math.sin(f / 9) * 2.5, tilt = (walk ? Math.sin(ph) * 6 : Math.sin(f / 15) * 1.2) + lean, breath = 1 + Math.sin(f / 9) * 0.012;
+  const blink = (f % 74 < 4 || f % 74 === 10 || since < 2) && mood !== 'wow' && mood !== 'happy' && mood !== 'cry' && mood !== 'sleepy', ph = walk * 0.62, bob = walk ? -Math.abs(Math.cos(ph)) * 13 : Math.sin(f / 9) * 2.5, tilt = (walk ? Math.sin(ph) * 6 : Math.sin(f / 15) * 1.2) + lean, breath = 1 + Math.sin(f / 9) * 0.012;
   const wag = Math.sin(f / (mood === 'mad' ? 2.6 : mood === 'happy' ? 4 : 11)) * (mood === 'mad' || mood === 'happy' ? 16 : 9), ear = f % 97 < 6 ? Math.sin(f * 1.6) * 5 : {mad: -5, cry: -9}[mood] ?? 0, slip = {wow: 9, cry: 7}[mood] ?? 0;
   const arm = ([a0, b0], side) => { const up = Math.min(1, Math.max(0, (a0 - 70) / 40)), a = a0 > 112 ? 112 + (a0 - 112) * 0.35 : a0, b = b0 + 12 * up, l1 = 30 + 20 * up, l2 = 26 + 26 * up, sx = 150 + side * 122, sy = 430, x1 = sx + side * Math.sin(a * RAD) * l1, y1 = sy + Math.cos(a * RAD) * l1; return {sx, sy, x1, y1, x2: x1 + side * Math.sin((a + b) * RAD) * l2, y2: y1 + Math.cos((a + b) * RAD) * l2}; };
   const A = [arm(arms[0], -1), arm(arms[1], 1)], gleam = (f % 96) / 14, wob = `wob${Math.floor(f / 6) % 3}`;
