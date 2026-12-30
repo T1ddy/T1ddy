@@ -52,7 +52,7 @@ for i, p in enumerate(h['pops']): i in T['quiet'] or put(p, blip(70 + i), .2 + .
 put(h['strike'] - 7, swish(), .4)
 for k in (0, 5, 9): put(h['strike'] + k, noise(.12, 1500, 4200) * np.sin(np.pi * t(.12) / .12) ** .5, .4)
 put(h['wrong'] - 5, swish(.2), .4); put(h['wrong'], slap(), slam); put(h['flip'] - 4, swish(.2), .4); put(h['flip'], clap(), .4); put(h['flip'] + 3, blip(81), .28)
-for k in 'abcde': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), hit)
+for k in 'abmcde': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), hit)
 put(T['tear'] - 3, noise(.32, 1200, 9000) * np.exp(-t(.32) * 7), .45)
 for k in range(12): put(T['roll'] + k * 3, blip(74 + k), .1)
 put(T['roll'] + 38, coin(88), .3); put(T['roll'] + 41, coin(93), .3)
@@ -64,5 +64,11 @@ put(T['sign'], noise(.8, 1500, 4000) * (.5 + .5 * np.sin(2 * np.pi * 7 * t(.8)))
 for k in (T['hop'] + 24, T['sign'] + 34): put(k, blip(81), .28); put(k + 3, blip(88), .24)
 put(T['alo'], slap(), .7); [put(T['alo'] + 4 + k * 3, blip(84 + 3 * k), .25) for k in range(3)]
 put(T['loop'], swish(.4), .4); put(T['loop'] + 11, slap(), .5)
+for t0 in (T['m'] + 10, T['m'] + 18): [put(t0 + k * 2, noise(.04, 1800, 5000) * np.exp(-t(.04) * 60), .13, (-.3, .3)[t0 > T['m'] + 10]) for k in range(13)]
+put(T['m'] + 38, coin(84), .14); put(T['m'] + 46, coin(91), .2); put(T['miss'], slap(), hit)
+[put(T['twenty'] + k * 2.6, coin(76 + k), .09) for k in range(10)]; put(T['twenty'] + 26, slap(), hit * .8)
+[put(T['line'] - 14 + k * 9, blip(79 - 2 * k), .17) for k in range(3)]
+[put(T['hop'] + 6 + k * 5, lp(kick(), 900), .22) for k in range(7)]
+[put(k, noise(.09, 1500, 4800) * np.exp(-t(.09) * 30), .3) for k in T['ticks']]
 m = np.tanh(m * 1.15); m *= .84 / abs(m).max(); e = int(.02 * SR); m[-e:] *= np.linspace(1, 0, e)[:, None]
 w = wave.open('public/sound3.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype('<i2').tobytes()); w.close()

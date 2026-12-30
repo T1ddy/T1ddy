@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, Easing} from 'remotion';
 import {SERIF, SANS} from './fonts';
 import {Page2, camera2, PAL, at, spr, box, rnd, boil, ring} from './Page2';
+import {Kid, Confetti} from './Kid';
 import T from './luong.json';
 const {PAPER, INK, LIME, RED} = PAL, NIGHT = '#121212', W = 1080, H = 1920;
 const vnd = (n) => n.toLocaleString('de-DE');
@@ -27,10 +28,10 @@ const Words = ({f, t, text, top, size, color = INK, font = SANS, left = 90, widt
     })}</div>)}
   </div>
 );
-const Chat = ({f, t, text, top, bg = LIME, fg = INK, right = 110, size = 54}) => {
+const Chat = ({f, t, text, top, bg = LIME, fg = INK, right = 110, left, size = 54}) => {
   if (f < t) return null;
   const s = spr(f, t, 10, 220);
-  return <div style={{position: 'absolute', right, top, transformOrigin: '100% 100%', transform: `scale(${s}) rotate(${(1 - s) * 16 - 2 + boil(f, 5, 0.4)}deg)`, background: bg, color: fg, border: `5px solid ${INK}`, borderRadius: '44px 44px 8px 44px', fontFamily: SANS, fontWeight: 800, fontSize: size, lineHeight: 1.15, padding: '18px 36px 24px', letterSpacing: '-0.025em', whiteSpace: 'nowrap'}}>{text}</div>;
+  return <div style={{position: 'absolute', ...(left === undefined ? {right} : {left}), top, transformOrigin: left === undefined ? '100% 100%' : '0% 100%', transform: `scale(${s}) rotate(${(1 - s) * 16 - 2 + boil(f, 5, 0.4)}deg)`, background: bg, color: fg, border: `5px solid ${INK}`, borderRadius: left === undefined ? '44px 44px 8px 44px' : '44px 44px 44px 8px', fontFamily: SANS, fontWeight: 800, fontSize: size, lineHeight: 1.15, padding: '18px 36px 24px', letterSpacing: '-0.025em', whiteSpace: 'nowrap'}}>{text}</div>;
 };
 const dots = (c, s = 14) => ({backgroundImage: `radial-gradient(${c} 26%, transparent 30%)`, backgroundSize: `${s}px ${s}px`});
 
@@ -45,13 +46,17 @@ const Leaf = ({head, day, sub, style}) => (
 const Calendar = ({f}) => {
   const d = f - T.tear, wind = at(f, T.tear - 9, T.tear, 0, 1, Easing.in(Easing.quad)), g = Math.max(0, d), hit = ring(f - T.a - 2, 7, 0.8, 8) + ring(d, 5, 0.9, 7), grow = ring(d - 2, 0.07, 1, 5);
   return (
-    <div style={box(230, 640, {width: 620, height: 720, transformOrigin: '50% -40px', transform: `rotate(${hit - 2}deg) scale(${1 + grow})`})}>
+    <div style={box(20, 660, {width: 620, height: 720, transformOrigin: '50% -40px', transform: `rotate(${hit - 2}deg) scale(${0.82 * (1 + grow)})`})}>
       <div style={box(22, 26, {width: 620, height: 720, background: 'rgba(23,21,15,.28)'})} />
       <Leaf head="THÁNG 1" day="1" sub="năm 2027" />
       {g < 26 && <Leaf head="THÁNG 12" day="31" sub="năm 2026" style={{transformOrigin: '0% 0%', transform: `translate(${g * 26}px, ${g * g * 3.4 - g * 16}px) rotate(${wind * 9 + g * 5}deg) skewX(${-wind * 5}deg)`}} />}
       {[120, 470].map((x) => <div key={x} style={box(x, -46, {width: 30, height: 92, borderRadius: 16, background: INK})} />)}
     </div>
   );
+};
+const NewYear = ({f}) => {
+  const inn = spr(f, T.a + 6, 12, 130), g = f - T.tear, jump = g > 2 && g < 40 ? Math.abs(Math.sin((g - 2) / 38 * Math.PI * 2)) * 90 : 0, up = at(f, T.tear, T.tear + 5, 0, 1);
+  return <Kid f={f} x={790 + (1 - inn) * 500} y={1444 - jump} s={0.92} mood={g < -8 ? 'ok' : g < 6 ? 'wow' : 'happy'} arms={[[14 + 136 * up + boil(f, 1, 5) * up, 10 + 14 * up], [14 + 136 * up + boil(f, 2, 5) * up, 10 + 14 * up]]} squash={g > 2 && g < 44 ? ring((g - 2) % 19, 0.12, 1, 4) : 0} />;
 };
 // B. odometer and coin stacks (bar height is proportional to the wage, from zero)
 const Odo = ({f, from, to, t, size}) => {
@@ -73,10 +78,18 @@ const Stack = ({f, i, zone, value}) => {
         const p = at(s, 0, 6, 0, 1, Easing.in(Easing.quad)), sq = ring(s - 6, 0.3, 1.3, 2.5), wob = (rnd(i * 20 + k) - 0.5) * 12;
         return <div key={k} style={box(x + wob, BASE - (k + 1) * h - (1 - p) * 420, {opacity: Math.min(1, p * 4), width: 176, height: h + 3, borderRadius: 14, boxSizing: 'border-box', background: k % 2 ? '#F4EEDF' : LIME, border: `5px solid ${INK}`, transformOrigin: '50% 100%', transform: `scale(${1 + sq * 0.4}, ${1 - sq})`, ...(k % 2 ? {} : {})})} />;
       })}
-      <div style={box(x - 20, BASE - value * PX - 82, {width: 216, textAlign: 'center', color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 52, letterSpacing: '-0.03em', transform: `scale(${f < done - 6 ? 0 : spr(f, done - 6, 9, 220)})`})}>{vnd(value)}</div>
+      <div style={box(x - 14, BASE - 116, {width: 204, textAlign: 'center', background: NIGHT, color: '#fff', padding: '2px 0 8px', fontFamily: SANS, fontWeight: 800, fontSize: 52, letterSpacing: '-0.03em', transform: `scale(${f < done - 6 ? 0 : spr(f, done - 6, 9, 220)})`})}>{vnd(value)}</div>
       <div style={box(x - 20, BASE + 8, {width: 216, textAlign: 'center', color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 40, opacity: at(f, t - 4, t + 4, 0, 1)})}>Vùng {zone}</div>
     </>
   );
+};
+// the part-timer hops down the zones, one stack a jump
+const Hopper = ({f, zones}) => {
+  const t0 = T.stacks[3] + 6, t1 = T.line - 14, J = 9, q = Math.min(2.999, Math.max(0, (f - t1) / J)), i = Math.floor(q), p = Math.min(1, (q - i) * 1.25), top = (k) => BASE - zones[k][1] * PX + 6, done = f >= t1 + 3 * J;
+  if (f < t0) return null;
+  const fall = at(f, t0, t0 + 8, -900, 0, Easing.in(Easing.quad)), a = done ? 3 : i, b = done ? 3 : i + 1, u = f < t1 || done ? 0 : p;
+  const x = 188 + 215 * (a + (b - a) * u), y = top(a) + (top(b) - top(a)) * u - Math.sin(u * Math.PI) * 90 + fall, sq = ring(f - t0 - 8, 0.25, 1.2, 4) + ring(f - t1 - 3 * J, 0.25, 1.2, 4), air = u > 0 || fall < 0;
+  return <Kid f={f} x={x} y={y} s={0.45} squash={sq} mood={f > T.line + 8 ? 'mad' : air ? 'wow' : 'happy'} arms={air ? [[125, 10], [125, 10]] : f > T.line + 8 ? [[35, -80], [35, -80]] : [[14, 10], [140 + boil(f, 4, 8), 12]]} />;
 };
 const Wage = ({f, copy}) => {
   const land = T.roll + 38, k = ring(f - land, 0.07, 1.1, 5), len = at(f, T.line, T.line + 10, 0, 1, Easing.out(Easing.cubic));
@@ -88,10 +101,48 @@ const Wage = ({f, copy}) => {
       {f < T.line - 12 ? <Words f={f} t={land} text="cho 1 giờ làm. Năm 2026 là 25.500đ." top={715} size={46} color="#fff" step={1} />
         : <Words f={f} t={T.line} text="Đó là vùng IV. 18K còn thấp hơn nữa." top={715} size={46} color="#fff" step={1} />}
       {copy.zones.map(([z, v], i) => <Stack key={z} f={f} i={i} zone={z} value={v} />)}
+      <Hopper f={f} zones={copy.zones} />
       {len > 0 && <>
         <div style={box(70, BASE - 18000 * PX - 5, {width: 900 * len, height: 0, borderTop: `11px dashed ${RED}`})} />
         <div style={box(596, BASE - 18000 * PX + 22, {transformOrigin: '50% 0%', transform: `scale(${spr(f, T.line + 8, 9, 220)}) rotate(-3deg)`, background: RED, color: '#fff', border: `5px solid ${INK}`, fontFamily: SANS, fontWeight: 800, fontSize: 56, padding: '10px 28px 16px', letterSpacing: '-0.03em', whiteSpace: 'nowrap'})}>18K ở đây nè</div>
       </>}
+    </>
+  );
+};
+// M. what 18K costs you: one five-hour shift in zone I, then twenty of them
+const Slip = ({f, t, x, rot, head, rate, color}) => {
+  const p = at(f, t, t + 26, 0, 1, Easing.linear), jit = p > 0 && p < 1 ? boil(f, 6, 2) : 0, sum = spr(f, t + 28, 9, 210), row = {display: 'flex', justifyContent: 'space-between', fontSize: 40, fontWeight: 500, lineHeight: 1.5};
+  return (
+    <div style={box(x, 420, {width: 410, transform: `rotate(${rot}deg) translateX(${jit}px)`})}>
+      <div style={{height: 470 * p, marginTop: 20, marginLeft: 20, width: 370, overflow: 'hidden', position: 'relative'}}>
+        <div style={{position: 'absolute', bottom: 0, left: 0, width: 370, height: 470, boxSizing: 'border-box', background: '#FFFDF8', borderLeft: `5px solid ${INK}`, borderRight: `5px solid ${INK}`, padding: '34px 28px', fontFamily: SANS, color: INK, clipPath: `polygon(0 0, 100% 0, ${Array.from({length: 21}, (_, k) => `${100 - k * 5}% ${k % 2 ? 100 : 96.5}%`).join(', ')})`}}>
+          <div style={{fontWeight: 800, fontSize: 45, letterSpacing: '-0.03em', whiteSpace: 'nowrap'}}>{head}</div>
+          <div style={{borderTop: `5px dashed ${INK}`, margin: '16px 0'}} />
+          <div style={row}><span>1 giờ</span><span>{vnd(rate)}</span></div>
+          <div style={row}><span>số giờ</span><span>× 5</span></div>
+          <div style={{borderTop: `5px solid ${INK}`, margin: '16px 0 14px'}} />
+          <div style={{display: 'inline-block', background: color, color: color === RED ? '#fff' : INK, fontWeight: 800, fontSize: 60, letterSpacing: '-0.045em', padding: '0 14px 8px', whiteSpace: 'nowrap', transformOrigin: '0 50%', transform: `scale(${sum})`}}>{vnd(rate * 5)}đ</div>
+        </div>
+      </div>
+      <div style={box(0, 0, {width: 410, height: 38, borderRadius: 20, background: INK})} />
+    </div>
+  );
+};
+const Bill = ({x, y, r, s = 1, flap}) => <svg width={190} height={110} viewBox="0 0 190 110" style={box(x - 95, y - 55, {overflow: 'visible', transform: `rotate(${r}deg) scale(${s})`})}>
+  {[-1, 1].map((k) => <path key={k} d="M0 0 C26 -46 74 -40 84 -16 C66 -16 60 -6 60 4 C44 -2 34 6 28 16 C18 12 8 10 0 0Z" fill="#fff" stroke={INK} strokeWidth={6} transform={`translate(${95 + k * 66} 34) scale(${k} ${1}) rotate(${flap * 34})`} />)}
+  <rect x={26} y={20} width={138} height={72} rx={8} fill={LIME} stroke={INK} strokeWidth={7} /><circle cx={95} cy={56} r={20} fill="none" stroke={INK} strokeWidth={6} /><path d="M42 38 h16 M132 74 h16" stroke={INK} strokeWidth={6} /></svg>;
+const Miss = ({f, copy}) => {
+  const hi = copy.zones[0][1], gap = (hi - 18000) * 5, a = spr(f, T.miss, 9, 210), n = Math.round(at(f, T.twenty, T.twenty + 26, 1, 20, Easing.out(Easing.quad))), b = spr(f, T.twenty, 11, 200), k = ring(f - T.twenty - 26, 0.09, 1.1, 5), late = f >= T.miss;
+  return (
+    <>
+      <Words f={f} t={T.m} text={'Tính thử 1 ca 5 tiếng\nở vùng I nha:'} top={160} size={92} />
+      {f >= T.twenty && Array.from({length: 7}, (_, i) => { const u = f - T.twenty - i * 7; if (u < 0) return null; return <Bill key={i} x={330 + u * (7 + 3 * rnd(i)) + Math.sin(u / 6 + i) * 26} y={1420 - u * (8 + 3 * rnd(i + 5))} r={-14 + Math.sin(u / 5 + i) * 12} s={0.55 + 0.35 * Math.min(1, u / 14)} flap={Math.sin(f * 1.1 + i)} />; })}
+      <Slip f={f} t={T.m + 10} x={90} rot={-2} head="Trả 18K/giờ" rate={18000} color={RED} /><Slip f={f} t={T.m + 18} x={530} rot={1.5} head="Mức thấp nhất" rate={hi} color={LIME} />
+      <div style={box(0, 950, {width: W, display: 'flex', justifyContent: 'center'})}><div style={{opacity: Math.min(1, a * 4), transform: `scale(${2.2 - 1.2 * a}) rotate(-3deg)`, background: RED, color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 80, letterSpacing: '-0.04em', padding: '10px 34px 20px', whiteSpace: 'nowrap', boxShadow: `12px 14px 0 ${INK}`}}>Mỗi ca thiếu {vnd(gap)}đ</div></div>
+      {f >= T.twenty && <div style={box(420, 1150, {color: INK, fontFamily: SANS, fontWeight: 800, transformOrigin: '0 50%', transform: `scale(${b})`})}>
+        <span style={{display: 'inline-block', background: PAPER, padding: '0 14px 4px', fontSize: 60, letterSpacing: '-0.03em', whiteSpace: 'nowrap'}}>Làm {n} ca là mất</span><br />
+        <span style={{display: 'inline-block', background: LIME, border: `6px solid ${INK}`, padding: '0 20px 12px', fontSize: 106, lineHeight: 1.15, letterSpacing: '-0.05em', whiteSpace: 'nowrap', transformOrigin: '0 50%', transform: `scale(${1 + k})`}}>{vnd(gap * n)}đ</span></div>}
+      <Kid f={f} x={230} y={1600} s={0.86} mood={f >= T.twenty + 4 ? 'wow' : late ? 'mad' : 'think'} arms={f >= T.twenty + 4 ? [[118, 26], [100 + boil(f, 7, 6), 30]] : late ? [[40, -95], [40, -95]] : [[16, 10], [40, 118]]} squash={ring(f - T.miss, 0.1, 1.2, 4)} />
     </>
   );
 };
@@ -106,22 +157,27 @@ const Building = ({x, w, h, kind, name, f, t, dim}) => {
       </div>
       {kind === 'room' ? <svg width={w + 60} height={130} style={box(-30, -124)}><polygon points={`8,126 ${(w + 60) / 2},8 ${w + 52},126`} fill={dim ? '#8E8778' : INK} stroke={INK} strokeWidth={7} /></svg>
         : <div style={box(-24, 20, {width: w + 48, height: 96, border: `7px solid ${INK}`, boxSizing: 'border-box', background: `repeating-linear-gradient(90deg, ${INK} 0 56px, #FBF8F0 56px 112px)`})} />}
+      {kind === 'shop' && <><div style={box(70, -62, {width: w - 140, height: 76, border: `7px solid ${INK}`, boxSizing: 'border-box', background: '#FBF8F0', textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 44, lineHeight: '56px', color: INK, transform: `rotate(${ring(f - t - 8, 6, 0.9, 8)}deg)`})}>TRÀ SỮA</div>
+        <div style={box(58, 176, {width: 176, height: 116, background: RED, color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 38, lineHeight: 1.12, textAlign: 'center', paddingTop: 14, boxSizing: 'border-box', transform: 'rotate(-4deg)'})}>TUYỂN<br />GẤP</div></>}
+      {kind === 'room' && <svg width={w} height={120} style={box(0, 210, {overflow: 'visible'})}><path d={`M20 6 Q${w / 2} 30 ${w - 20} 6`} fill="none" stroke={INK} strokeWidth={5} />{[60, 135, 215].map((q, k) => <path key={k} d="M-24 0 h48 l10 18 l-14 8 v34 h-40 v-34 l-14 -8z" fill={[RED, '#fff', LIME][k]} stroke={INK} strokeWidth={5} transform={`translate(${q} 18) rotate(${Math.sin(f / 7 + k) * 7})`} />)}</svg>}
       <div style={box(-20, h + 14, {width: w + 40, textAlign: 'center', color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 56, letterSpacing: '-0.03em'})}>{name}</div>
     </div>
   );
 };
 const Place = ({f}) => {
   const p = at(f, T.hop, T.hop + 13, 0, 1, Easing.inOut(Easing.quad)), crouch = at(f, T.hop - 8, T.hop, 0, 1) * (p > 0 ? 0 : 1), land = ring(f - T.hop - 13, 0.28, 1.1, 4), drop = at(f, T.c + 6, T.c + 14, -900, 0, Easing.in(Easing.quad)) , first = ring(f - T.c - 14, 0.25, 1.2, 3.5);
-  const x = 245 + (715 - 245) * p, y = 936 + 118 * p - Math.sin(p * Math.PI) * 190 + drop, sq = crouch * 0.3 + land + first;
+  const x = 245 + (715 - 245) * p, y = 936 + 26 * p - Math.sin(p * Math.PI) * 190 + drop, sq = crouch * 0.3 + land + first;
   return (
     <>
       <Words f={f} t={T.c} text={'Vùng nào thì tính\ntheo chỗ làm,'} top={170} size={108} color="#fff" />
       <Words f={f} t={T.hop + 8} text="không phải chỗ trọ." top={426} size={92} color={INK} />
       <div style={box(-60, 1400, {width: 1200, height: 8, background: INK})} />
+      {[[60, 640, 1], [640, 590, 0.8]].map(([cx, cy, cs], k) => <svg key={k} width={260} height={110} viewBox="0 0 260 110" style={box(cx + (f - T.c) * (0.6 + k * 0.4), cy, {transform: `scale(${cs * spr(f, T.c + 6 + k * 4, 11, 160)})`})}><path d="M40 96 a34 34 0 0 1 8 -66 a52 52 0 0 1 96 -8 a42 42 0 0 1 62 32 a24 24 0 0 1 4 42z" fill="#F0604A" stroke={INK} strokeWidth={6} /></svg>)}
       <Building x={90} w={310} h={340} kind="room" name="chỗ trọ" f={f} t={T.c + 4} dim={p > 0.5} />
       <Building x={500} w={430} h={360} kind="shop" name="chỗ làm" f={f} t={T.c + 8} />
       <svg width={170} height={230} viewBox="0 0 170 230" style={box(x - 85, y - 230, {transformOrigin: '50% 100%', transform: `rotate(${Math.sin(p * Math.PI * 2) * -20}deg) scale(${1 + sq * 0.6}, ${1 - sq})`})}><path d="M85 222 C40 150 12 122 12 82 A73 73 0 0 1 158 82 C158 122 130 150 85 222Z" fill={LIME} stroke={INK} strokeWidth={9} /><circle cx={85} cy={82} r={27} fill={INK} /></svg>
-      <Chat f={f} t={T.hop + 24} text="trọ một nơi, làm một nẻo" top={1500} />
+      <Kid f={f} x={250 + 580 * at(f, T.hop + 6, T.hop + 40, 0, 1, Easing.inOut(Easing.quad))} y={1408 - (1 - spr(f, T.c + 12, 11, 170)) * -500} s={0.5} apron={LIME} walk={f > T.hop + 6 && f < T.hop + 40 ? f - T.hop - 6 : 0} mood={f < T.hop ? 'think' : 'happy'} arms={f < T.hop ? [[14, 10], [40, 118]] : f < T.hop + 40 ? [[26 * Math.sin(f * 0.6), 24], [-26 * Math.sin(f * 0.6), 24]] : [[14, 10], [142 + boil(f, 4, 8), 10]]} />
+      <Chat f={f} t={T.hop + 34} text="tra theo phường, xã của chỗ làm" top={1512} size={47} />
     </>
   );
 };
@@ -137,7 +193,8 @@ const Contract = ({f}) => {
         <div style={box(176, 716, {width: 760, height: 720, background: 'rgba(23,21,15,.28)'})} />
         <div style={box(150, 690, {width: 760, height: 720, background: '#FBF8F0', border: `6px solid ${INK}`, boxSizing: 'border-box'})}>
           <div style={{textAlign: 'center', marginTop: 40, fontFamily: SERIF, fontWeight: 900, fontSize: 62, color: INK}}>Hợp đồng lao động</div>
-          {[0, 1, 2, 3, 4].map((k) => <div key={k} style={box(60, 170 + k * 52, {width: 640 * [1, 0.94, 0.98, 0.9, 0.55][k], height: 16, background: INK, opacity: 0.55})} />)}
+          {['Lương mỗi giờ bao nhiêu?', 'Làm ca nào, mấy tiếng?', 'Ngày nào trả lương?'].map((w, k) => { const c = spr(f, T.ticks[k], 8, 230); return <div key={k} style={box(56, 166 + k * 88, {display: 'flex', alignItems: 'center', color: INK, fontFamily: SANS, fontWeight: 800, fontSize: 48, letterSpacing: '-0.03em', whiteSpace: 'nowrap'})}>
+            <svg width={64} height={64} viewBox="0 0 64 64" style={{marginRight: 24, overflow: 'visible'}}><rect x={5} y={5} width={54} height={54} fill="#fff" stroke={INK} strokeWidth={6} />{c > 0 && <path d="M14 32 L28 48 L62 2" fill="none" stroke={RED} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" transform={`translate(32 32) scale(${c}) translate(-32 -32)`} />}</svg>{w}</div>; })}
           <div style={box(60, 636, {width: 640, height: 5, background: INK})} />
         </div>
         <svg width={W} height={H} style={box(0, 0)}><path d={SIG} fill="none" stroke={RED} strokeWidth={17} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={p > 0 ? 1 : 0} /></svg>
@@ -145,7 +202,8 @@ const Contract = ({f}) => {
       {f >= T.sign - 9 && out < 1 && <Img src={staticFile('pen.png')} style={box(hx - 40 + (1 - inn + out) * 900, hy - 40 + (1 - inn + out) * 800, {width: 900, height: 1000, transformOrigin: '40px 40px', transform: `rotate(${2 + boil(f, 8, 1.5)}deg)`, filter: 'drop-shadow(22px 30px 0 rgba(23,21,15,0.28))'})} />}
       <Words f={f} t={T.d} text={'Nhớ hỏi hợp đồng nha,'} top={170} size={82} />
       <Words f={f} t={T.d + 14} text={'vì mức này dành cho\nngười làm theo\nhợp đồng lao động.'} top={290} size={92} />
-      <Chat f={f} t={T.sign + 34} text="hỏi trước, đừng ngại nha" top={1470} />
+      <Kid f={f} x={190 - (1 - spr(f, T.d + 16, 12, 140)) * 500} y={1720} s={0.7} mood={f < T.ticks[0] ? 'think' : f < T.sign + 28 ? 'ok' : 'happy'} arms={f < T.sign + 28 ? [[14, 10], [46, 112]] : [[14, 10], [142 + boil(f, 4, 8), 10]]} />
+      <Chat f={f} t={T.sign + 34} text="hỏi trước, đừng ngại nha" top={1450} left={330} />
     </>
   );
 };
@@ -158,7 +216,8 @@ const End = ({f, copy}) => {
       <div style={box(0, 210, {width: W, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 420, lineHeight: 1, color: INK, letterSpacing: '-0.03em', fontFeatureSettings: '"lnum"', transform: `scale(${slam * (1 + sq)}, ${slam * (1 - sq)})`})}>18K?</div>
       <div style={box(0, 700, {width: W, display: 'flex', justifyContent: 'center'})}><div style={{opacity: Math.min(1, a * 4), transform: `scale(${a}) rotate(${-5 + (1 - a) * 30}deg)`, background: RED, color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 168, lineHeight: 1.15, padding: '18px 48px 34px', letterSpacing: '-0.04em', whiteSpace: 'nowrap', boxShadow: `14px 16px 0 ${INK}`}}>Ủa alo{[0, 1, 2].map((k) => <span key={k} style={{display: 'inline-block', transformOrigin: '50% 90%', transform: `rotate(${ring(f - T.alo - 4 - k * 3, 28, 0.7, 12) + boil(f, k, 3)}deg) translateY(${-Math.abs(ring(f - T.alo - 4 - k * 3, 40, 0.5, 9))}px)`}}>?</span>)}</div></div>
       <Words f={f} t={T.src - 6} text={'Thấp hơn mọi vùng.\nHỏi lại lương liền nha!'} top={1040} size={84} step={1} />
-      <div style={box(90, 1330, {width: 860, borderTop: `6px solid ${INK}`, paddingTop: 22, color: INK, fontFamily: SANS, fontWeight: 500, fontSize: 40, lineHeight: 1.35, opacity: at(f, T.src + 2, T.src + 8, 0, 1), transform: `translateY(${at(f, T.src + 2, T.src + 12, 40, 0, Easing.out(Easing.cubic))}px)`})}>Nguồn: Nghị định 399/2026/NĐ-CP<br />Hiệu lực từ 1/1/2027. Tin 18K là ví dụ.</div>
+      <div style={box(90, 1330, {width: 640, borderTop: `6px solid ${INK}`, paddingTop: 22, color: INK, fontFamily: SANS, fontWeight: 500, whiteSpace: 'nowrap', fontSize: 34, lineHeight: 1.35, opacity: at(f, T.src + 2, T.src + 8, 0, 1), transform: `translateY(${at(f, T.src + 2, T.src + 12, 40, 0, Easing.out(Easing.cubic))}px)`})}>Nguồn: Nghị định 399/2026/NĐ-CP<br />Hiệu lực từ 1/1/2027. Tin 18K là ví dụ.</div>
+      <Kid f={f} x={850} y={1610 + (1 - spr(f, T.src + 4, 11, 150)) * 700} s={0.66} mood={f < T.src + 40 ? 'mad' : 'happy'} phone arms={[[38, -92], [f < T.src + 40 ? 128 + boil(f, 4, 10) : 142, 14]]} />
     </>
   );
 };
@@ -169,9 +228,14 @@ export const Luong = (copy) => {
       {f < T.a + 1 && <AbsoluteFill style={camera2(f)}><Page2 f={f} copy={copy} /></AbsoluteFill>}
       {f < T.b + 1 && <Sheet f={f} t={T.a} bg={LIME} y={2000} rot={8}>
         <Words f={f} t={T.a} text={'Từ 1/1/2027, nhà nước\nnâng mức lương thấp\nnhất cho mỗi giờ làm.'} top={180} size={82} />
-        <Calendar f={f} /><Words f={f} t={T.tear + 18} text={'Chủ không được trả thấp hơn.'} top={1430} size={62} step={2} />
+        <svg width={1300} height={1300} viewBox="-650 -650 1300 1300" style={box(-320, 260, {opacity: 0.16, transform: `rotate(${f * 0.5}deg) scale(${1.5 * spr(f, T.tear, 20, 60)})`})}>{Array.from({length: 14}, (_, k) => <polygon key={k} points="0,0 -62,-650 62,-650" fill={INK} transform={`rotate(${k * 360 / 14})`} />)}</svg>
+        <Calendar f={f} /><div style={box(-60, 1436, {width: 1200, height: 8, background: INK})} />
+        <NewYear f={f} />
+        <Words f={f} t={T.tear + 27} text={'Chủ không được trả thấp hơn.'} top={1476} size={62} step={2} />
+        <Confetti f={f} t={T.tear + 4} x={800} y={1080} colors={[RED, '#fff', PAPER, INK]} />
       </Sheet>}
-      {f < T.c + 1 && <Sheet f={f} t={T.b} bg={NIGHT} x={1200} rot={-7}><Wage f={f} copy={copy} /></Sheet>}
+      {f < T.m + 1 && <Sheet f={f} t={T.b} bg={NIGHT} x={1200} rot={-7}><Wage f={f} copy={copy} /></Sheet>}
+      {f < T.c + 1 && <Sheet f={f} t={T.m} bg={PAPER} x={1200} rot={6}><Miss f={f} copy={copy} /></Sheet>}
       {f < T.d + 1 && <Sheet f={f} t={T.c} bg={RED} y={-2000} rot={-6}><Place f={f} /></Sheet>}
       {f < T.e + 1 && <Sheet f={f} t={T.d} bg={PAPER} x={-1200} rot={7}><Contract f={f} /></Sheet>}
       {!over && <Sheet f={f} t={T.e} bg={LIME} y={2000} rot={-8}><End f={f} copy={copy} /></Sheet>}
