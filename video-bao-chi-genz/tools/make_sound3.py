@@ -1,5 +1,5 @@
-"""Soundtrack for the 'Luong' video (120 bpm, 15 frames a beat). Run from the project folder."""
-import json, wave
+"""Soundtrack for the 'Luong' video (120 bpm, 15 frames a beat). Run from the project folder: make_sound3.py [lofi|vui]"""
+import json, sys, wave
 import numpy as np
 T = json.load(open('src/luong.json')); h = json.load(open('src/hook2.json')); rng = np.random.default_rng(7)
 SR = 48000; N = int(T['total'] / 30 * SR); m = np.zeros((N, 2)); t = lambda s: np.arange(int(s * SR)) / SR
@@ -17,20 +17,42 @@ def blip(n): x = t(.13); return np.sin(2 * np.pi * (hz(n) * x + 320 * x * x)) * 
 def coin(n): x = t(.16); return (np.sin(2 * np.pi * hz(n) * x) + .6 * np.sin(2 * np.pi * hz(n) * 2.76 * x)) * np.exp(-x * 30)
 def swish(s=.3): x = t(s); return noise(s, 500, 6500) * np.sin(np.pi * x / s) ** 2
 def slap(): x = t(.3); return np.pad(kick(), (0, len(x) - len(kick()))) + noise(.3, 200, 3000) * np.exp(-x * 38) * .6
-roots = [45, 41, 48, 43]
-for b in range(T['total'] // 15):
-    f = b * 15; full = T['a'] <= f < T['loop']
-    if not full and h['strike'] - 4 < f < h['wrong']: continue
-    r = roots[(b // 4) % 4] if full else 45; put(f, kick(), .6); put(f + 7.5, hat(), .15, .3); put(f, bass(r), .3)
-    if full:
-        put(f + 11.25, bass(r + 12), .18); put(f + 3.75, hat(), .06, -.3)
-        if b % 2: put(f, clap(), .24)
-        else: [put(f + 7.5, key(r + 12 + k), .07, p) for k, p in ((0, -.4), (3 if r == 45 else 4, 0), (7, .4))]
+def lp(x, c): F = np.fft.rfft(x); q = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(F / (1 + (q / c) ** 4), len(x))
+def ep(n, s=1.9):  # soft electric piano
+    x = t(s); w = 2 * np.pi * hz(n) * x; return np.sin(w + 1.1 * np.exp(-x * 5) * np.sin(w) + .25 * np.exp(-x * 14) * np.sin(7 * w)) * np.exp(-x * 1.7) * np.minimum(1, x * 120) * (1 + .13 * np.sin(2 * np.pi * 4.2 * x)) * np.minimum(1, (s - x) * 12)
+def sub(n, s=.85): x = t(s); w = 2 * np.pi * hz(n) * x; return np.tanh(1.5 * np.sin(w) + .25 * np.sin(2 * w)) * np.exp(-x * 2.2) * np.minimum(1, x * 90) * np.minimum(1, (s - x) * 25)
+def rim(): x = t(.2); return noise(.2, 500, 3800) * np.exp(-x * 24) + .5 * np.sin(2 * np.pi * 190 * x) * np.exp(-x * 30)
+def mar(n): x = t(.5); w = 2 * np.pi * hz(n) * x; return (np.sin(w) * np.exp(-x * 9) + .35 * np.sin(3.93 * w) * np.exp(-x * 30) + .1 * np.sin(9.2 * w) * np.exp(-x * 70)) * np.minimum(1, x * 900)
+def whis(n, s): x = t(s); return np.sin(2 * np.pi * hz(n) * x + .9 * np.sin(2 * np.pi * 5.4 * x) * np.minimum(1, x * 4)) * np.minimum(1, x * 25) * np.minimum(1, (s - x) * 18)
+def snap(): x = t(.1); return noise(.1, 1700, 4200) * np.exp(-x * 60)
+STYLE = sys.argv[1] if len(sys.argv) > 1 else 'lofi'; hush = (h['strike'] - 4, h['wrong'])
+def lofi():
+    ch = [(41, 57, 60, 64, 67), (40, 55, 59, 62, 67), (38, 57, 60, 65, 69), (43, 53, 59, 62, 69)]; mel = {0: (76, 79), 2: (74, 72), 3: (72, 69), 5: (79, 76), 6: (81, 79), 7: (74, 71)}
+    for bar in range(T['total'] // 60 + 1):
+        f = bar * 60; c = ch[bar % 4]; full = T['a'] - 1 <= f < T['loop']
+        ev = [(0, ep(n), .1, -.35 + .23 * k) for k, n in enumerate(c[1:])] + [(33, ep(n, .9), .055, .3 - .2 * k) for k, n in enumerate(c[1:4])] + [(0, sub(c[0]), .34, 0), (37, sub(c[0], .5), .24, 0), (0, kick(), .62, 0), (37.5, kick(), .45, 0), (30, rim(), .3, 0)]
+        ev += [(k * 7.5 + (1.6 if k % 2 else 0), lp(hat(), 9000), (.13, .07)[k % 2], .25) for k in range(8)]
+        if full: ev += [(15 * a, ep(n, 1.1), .1, .2) for a, n in zip((1, 2.61), mel.get(bar % 8, ()))]
+        for a, x, v, p in ev:
+            if not hush[0] <= f + a < hush[1]: put(f + a, x, v, p)
+    cr = np.zeros(N); k = rng.integers(0, N, 420); cr[k] = rng.uniform(-1, 1, 420); cr = lp(cr, 6500) * .5 + rng.normal(0, .0016, N); m[:] = np.stack([lp(m[:, 0], 7500), lp(m[:, 1], 7500)], 1) + cr[:, None]
+def vui():
+    ch = [(48, 60, 64, 67), (45, 57, 60, 64), (41, 57, 60, 65), (43, 59, 62, 67)]; pat = (1, 3, 2, 3, 1, 3, 2, 1); tune = [(0, 84, .4), (15, 83, .2), (22.5, 79, .55), (60, 81, .4), (75, 79, .2), (82.5, 76, .55), (120, 77, .22), (127.5, 79, .22), (135, 81, .45), (180, 79, .22), (187.5, 81, .22), (195, 83, .7)]
+    for bar in range(T['total'] // 60 + 1):
+        f = bar * 60; c = ch[bar % 4]; ev = []
+        for b in range(4): ev += [(b * 15, kick(), .5, 0), (b * 15, bass(c[0]), .3, 0), (b * 15 + 7.5, bass(c[0] + 12), .2, 0), (b * 15 + 7.5, hat(), .12, .3)] + ([(b * 15, snap(), .5, -.1), (b * 15, clap(), .12, 0)] if b % 2 else [])
+        ev += [(k * 7.5, mar(c[q] + 12), .2, (-.3, .3)[k % 2]) for k, q in enumerate(pat)]
+        for a, x, v, p in ev:
+            if not hush[0] <= f + a < hush[1]: put(f + a, x, v, p)
+    for s0 in (T['b'] + 15, T['c'], T['e'] - 0):
+        for a, n, d in tune:
+            if s0 + a < T['loop']: put(s0 + a, whis(n, d), .07, .15)
+{'lofi': lofi, 'vui': vui}[STYLE](); hit, slam = {'lofi': (.42, .62), 'vui': (.65, .8)}[STYLE]
 for i, p in enumerate(h['pops']): i in T['quiet'] or put(p, blip(70 + i), .2 + .012 * i, (-.5, .5)[i % 2])
 put(h['strike'] - 7, swish(), .4)
 for k in (0, 5, 9): put(h['strike'] + k, noise(.12, 1500, 4200) * np.sin(np.pi * t(.12) / .12) ** .5, .4)
-put(h['wrong'] - 5, swish(.2), .4); put(h['wrong'], slap(), 1.0); put(h['flip'] - 4, swish(.2), .4); put(h['flip'], clap(), .4); put(h['flip'] + 3, blip(81), .28)
-for k in 'abcde': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), .7)
+put(h['wrong'] - 5, swish(.2), .4); put(h['wrong'], slap(), slam); put(h['flip'] - 4, swish(.2), .4); put(h['flip'], clap(), .4); put(h['flip'] + 3, blip(81), .28)
+for k in 'abcde': put(T[k] - 8, swish(.3), .45); put(T[k], slap(), hit)
 put(T['tear'] - 3, noise(.32, 1200, 9000) * np.exp(-t(.32) * 7), .45)
 for k in range(12): put(T['roll'] + k * 3, blip(74 + k), .1)
 put(T['roll'] + 38, coin(88), .3); put(T['roll'] + 41, coin(93), .3)
