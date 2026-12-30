@@ -142,7 +142,7 @@ const Miss = ({f, copy}) => {
       {f >= T.twenty && <div style={box(420, 1150, {color: INK, fontFamily: SANS, fontWeight: 800, transformOrigin: '0 50%', transform: `scale(${b})`})}>
         <span style={{display: 'inline-block', background: PAPER, padding: '0 14px 4px', fontSize: 60, letterSpacing: '-0.03em', whiteSpace: 'nowrap'}}>Làm {n} ca là mất</span><br />
         <span style={{display: 'inline-block', background: LIME, border: `6px solid ${INK}`, padding: '0 20px 12px', fontSize: 106, lineHeight: 1.15, letterSpacing: '-0.05em', whiteSpace: 'nowrap', transformOrigin: '0 50%', transform: `scale(${1 + k})`}}>{vnd(gap * n)}đ</span></div>}
-      <Kid f={f} x={230} y={1600} s={0.86} mood={f >= T.twenty + 4 ? 'wow' : late ? 'mad' : 'think'} arms={f >= T.twenty + 4 ? [[118, 26], [100 + boil(f, 7, 6), 30]] : late ? [[40, -95], [40, -95]] : [[16, 10], [40, 118]]} squash={ring(f - T.miss, 0.1, 1.2, 4)} />
+      <Kid f={f} x={235} y={1600} s={0.8} mood={f >= T.twenty + 4 ? 'wow' : late ? 'mad' : 'think'} arms={f >= T.twenty + 4 ? [[118, 26], [100 + boil(f, 7, 6), 30]] : late ? [[40, -95], [40, -95]] : [[16, 10], [40, 118]]} squash={ring(f - T.miss, 0.1, 1.2, 4)} />
     </>
   );
 };
@@ -203,7 +203,7 @@ const Contract = ({f}) => {
       <Words f={f} t={T.d} text={'Nhớ hỏi hợp đồng nha,'} top={170} size={82} />
       <Words f={f} t={T.d + 14} text={'vì mức này dành cho\nngười làm theo\nhợp đồng lao động.'} top={290} size={92} />
       <Kid f={f} x={190 - (1 - spr(f, T.d + 16, 12, 140)) * 500} y={1720} s={0.7} mood={f < T.ticks[0] ? 'think' : f < T.sign + 28 ? 'ok' : 'happy'} arms={f < T.sign + 28 ? [[14, 10], [46, 112]] : [[14, 10], [142 + boil(f, 4, 8), 10]]} />
-      <Chat f={f} t={T.sign + 34} text="hỏi trước, đừng ngại nha" top={1450} left={330} />
+      <Chat f={f} t={T.sign + 34} text="hỏi trước, đừng ngại nha" top={1470} left={385} size={46} />
     </>
   );
 };
@@ -217,7 +217,7 @@ const End = ({f, copy}) => {
       <div style={box(0, 700, {width: W, display: 'flex', justifyContent: 'center'})}><div style={{opacity: Math.min(1, a * 4), transform: `scale(${a}) rotate(${-5 + (1 - a) * 30}deg)`, background: RED, color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 168, lineHeight: 1.15, padding: '18px 48px 34px', letterSpacing: '-0.04em', whiteSpace: 'nowrap', boxShadow: `14px 16px 0 ${INK}`}}>Ủa alo{[0, 1, 2].map((k) => <span key={k} style={{display: 'inline-block', transformOrigin: '50% 90%', transform: `rotate(${ring(f - T.alo - 4 - k * 3, 28, 0.7, 12) + boil(f, k, 3)}deg) translateY(${-Math.abs(ring(f - T.alo - 4 - k * 3, 40, 0.5, 9))}px)`}}>?</span>)}</div></div>
       <Words f={f} t={T.src - 6} text={'Thấp hơn mọi vùng.\nHỏi lại lương liền nha!'} top={1040} size={84} step={1} />
       <div style={box(90, 1330, {width: 640, borderTop: `6px solid ${INK}`, paddingTop: 22, color: INK, fontFamily: SANS, fontWeight: 500, whiteSpace: 'nowrap', fontSize: 34, lineHeight: 1.35, opacity: at(f, T.src + 2, T.src + 8, 0, 1), transform: `translateY(${at(f, T.src + 2, T.src + 12, 40, 0, Easing.out(Easing.cubic))}px)`})}>Nguồn: Nghị định 399/2026/NĐ-CP<br />Hiệu lực từ 1/1/2027. Tin 18K là ví dụ.</div>
-      <Kid f={f} x={850} y={1610 + (1 - spr(f, T.src + 4, 11, 150)) * 700} s={0.66} mood={f < T.src + 40 ? 'mad' : 'happy'} phone arms={[[38, -92], [f < T.src + 40 ? 128 + boil(f, 4, 10) : 142, 14]]} />
+      <Kid f={f} x={880} y={1620 + (1 - spr(f, T.src + 4, 11, 150)) * 700} s={0.62} mood={f < T.src + 40 ? 'mad' : 'happy'} phone arms={[[38, -92], [f < T.src + 40 ? 128 + boil(f, 4, 10) : 142, 14]]} />
     </>
   );
 };
