@@ -12,6 +12,8 @@ for x0, y0, x1, y1 in ((672, 268, 742, 312), (672, 350, 775, 480), (985, 285, 10
     for i in np.unique(l[y0:y1, x0:x1]):
         X, Y, w, h, n = st[i]
         if i and n < 700 and X >= x0 - 12 and Y >= y0 - 12 and X + w <= x1 + 12 and Y + h <= y1 + 12: o[l == i] = 255
+# vệt xanh lá nhạt giữa mũi và miệng: xóa phần nhạt không hồng, giữ nét đen và mũi
+z = o[455:556, 770:838]; z[(z.min(2) > 200) & (z[..., 0] - z[..., 1] < 4)] = 255
 al = np.asarray(Image.open('khoc-trong-suot.png'))[..., 3]
 Image.fromarray(o.astype('uint8')).save('khoc-khong-nuoc-mat.png'); Image.fromarray(np.dstack([o.astype('uint8'), al])).save('khoc-khong-nuoc-mat-trong-suot.png')
 print('con xanh:', int(((o[..., 2] - o[..., 0]) > 8).sum()))
