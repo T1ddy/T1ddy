@@ -18,11 +18,12 @@ const Bars = ({x, y, w, n, seed}) => Array.from({length: n}, (_, i) => (
 const Paper = ({f, copy}) => {
   const strike = ease(f, T.strike, T.strike + 11, 0, 1, Easing.out(Easing.quad));
   const w1 = pop(f, T.wrong), w2 = pop(f, T.different);
-  const sizes = [280, 226, 164], tops = [262, 562, 822];
+  const sizes = copy.sizes ?? [280, 226, 164], tops = copy.tops ?? [262, 562, 822];
   return (
     <div style={{position: 'absolute', width: W, height: H, background: PAPER, color: INK, overflow: 'hidden'}}>
       <div style={abs(84, 128, {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 74, lineHeight: 1.1})}>Nhật Báo Người Lớn</div>
       <div style={abs(84, 226, {width: 912, height: 14, borderTop: `7px solid ${INK}`, borderBottom: `2px solid ${INK}`})} />
+      <div style={abs(84, 1012, {width: 912, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 28, lineHeight: 1.3})}>Báo hư cấu, chỉ để minh họa</div>
       {copy.headline.map((t, i) => (
         <div key={t} style={abs(84, tops[i], {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: sizes[i], lineHeight: 1.12, whiteSpace: 'nowrap', letterSpacing: '-0.02em'})}>{t}</div>
       ))}
