@@ -67,6 +67,7 @@ put(T['loop'], swish(.4), .4); put(T['loop'] + 11, slap(), .5)
 for t0 in (T['m'] + 10, T['m'] + 18): [put(t0 + k * 2, noise(.04, 1800, 5000) * np.exp(-t(.04) * 60), .13, (-.3, .3)[t0 > T['m'] + 10]) for k in range(13)]
 put(T['m'] + 38, coin(84), .14); put(T['m'] + 46, coin(91), .2); put(T['miss'], slap(), hit)
 [put(T['twenty'] + k * 2.6, coin(76 + k), .09) for k in range(10)]; put(T['twenty'] + 26, slap(), hit * .8)
+put(T['miss'] + 6, swish(.25), .5); put(T['miss'] + 14, rim(), .4); put(T['twenty'] - 5, swish(.2), .3)
 [put(T['line'] - 14 + k * 9, blip(79 - 2 * k), .17) for k in range(3)]
 [put(T['hop'] + 6 + k * 5, lp(kick(), 900), .22) for k in range(7)]
 [put(k, noise(.09, 1500, 4800) * np.exp(-t(.09) * 30), .3) for k in T['ticks']]
