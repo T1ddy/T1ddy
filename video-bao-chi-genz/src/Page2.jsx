@@ -7,13 +7,14 @@ import {MASTHEAD} from './masthead';
 import H2 from './hook2.json';
 
 const PAPER = '#ECE6D8', INK = '#17150F', LIME = '#D4F53C', RED = '#E0341B', W = 1080, H = 1920;
+export const PAL = {PAPER, INK, LIME, RED};
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-const at = (f, a, b, x, y, e = Easing.inOut(Easing.cubic)) => interpolate(f, [a, b], [x, y], {...cl, easing: e});
-const spr = (f, t, damping, stiffness, mass = 0.7) => spring({frame: f - t, fps: 30, config: {damping, stiffness, mass}});
-const box = (left, top, extra) => ({position: 'absolute', left, top, ...extra});
-const rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-const boil = (f, n, amp) => (rnd(Math.floor(f / 2) * 3.3 + n) - 0.5) * 2 * amp;   // redrawn "on twos", like cut paper under a camera
-const ring = (d, amp, w = 1.9, tau = 5) => (d < 0 ? 0 : amp * Math.exp(-d / tau) * Math.cos(d * w));
+export const at = (f, a, b, x, y, e = Easing.inOut(Easing.cubic)) => interpolate(f, [a, b], [x, y], {...cl, easing: e});
+export const spr = (f, t, damping, stiffness, mass = 0.7) => spring({frame: f - t, fps: 30, config: {damping, stiffness, mass}});
+export const box = (left, top, extra) => ({position: 'absolute', left, top, ...extra});
+export const rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+export const boil = (f, n, amp) => (rnd(Math.floor(f / 2) * 3.3 + n) - 0.5) * 2 * amp;   // redrawn "on twos", like cut paper under a camera
+export const ring = (d, amp, w = 1.9, tau = 5) => (d < 0 ? 0 : amp * Math.exp(-d / tau) * Math.cos(d * w));
 
 // the marker path, sampled by arc length so the pen tip rides exactly on the end of the ink
 const SEG = [[130, 742, 330, 660, 560, 700, 950, 640], [950, 640, 760, 720, 420, 730, 180, 800], [180, 800, 420, 760, 700, 760, 940, 730]];
@@ -26,9 +27,9 @@ const ink = (f) => interpolate(f, [SW, SW + 4, SW + 5, SW + 8, SW + 9, END], [0,
 const SAY = [['share liền!', 800, 1160, 64, 0], ['gấp gấp!', 236, 1120, 60, 1], ['chuyển 10 người!', 760, 1330, 58, 2], ['hot!!!', 214, 1330, 80, 0], ['xem ngay!', 850, 1500, 66, 1], ['trời ơi!!', 250, 1540, 72, 2], ['sắp bị xóa!', 760, 1680, 66, 0], ['share đi!', 230, 1740, 74, 1], ['nhanh lên!', 560, 1800, 78, 2], ['100% thật!', 330, 1230, 74, 0], ['tin nóng!', 700, 1420, 88, 1], ['share share!', 380, 1420, 84, 2], ['ai cũng share!', 560, 1590, 82, 0], ['GẤP!!!', 540, 1270, 132, 1]];
 const SKIN = [['#fff', INK], [RED, '#fff'], [INK, '#fff']];
 const FROM = [400, 1330];
-const Bubble = ({f, i}) => {
-  const [t, x, y, size, k] = SAY[i], t0 = H2.pops[i];
-  if (f < t0) return null;
+const Bubble = ({f, i, say}) => {
+  const [t0_, x, y, size, k] = SAY[i], t = say?.[i] ?? t0_, t0 = H2.pops[i];
+  if (f < t0 || (say && !say[i])) return null;
   const p = at(f, t0, t0 + 8, 0, 1, Easing.out(Easing.cubic)), s = spr(f, t0, 9, 190), d = Math.max(0, f - HIT);
   const dx = x - 540, dy = y - 1290, r = Math.hypot(dx, dy) || 1, v = 30 + 16 * rnd(i + 3);
   const bx = FROM[0] + (x - FROM[0]) * p + (dx / r + (rnd(i) - 0.5) * 0.7) * v * d;
@@ -79,8 +80,8 @@ const Verdict = ({f, copy}) => {
     const drop = at(f, HIT - 4, HIT, 3.4, 1, Easing.in(Easing.quad)), sq = ring(f - HIT, 0.16, 1.25, 3.5), wind = at(f, fl - 6, fl - 3, 0, 1), turn = at(f, fl - 3, fl, 0, 1, Easing.in(Easing.quad));
     return <div style={box(0, 1180, place)}><div style={{opacity: at(f, HIT - 4, HIT - 2, 0, 1), transform: `rotate(${-7 + ring(f - HIT, 4, 1.4, 5)}deg) scale(${drop * (1 + sq)}, ${drop * (1 - sq)}) rotateX(${-14 * wind * (1 - turn) + 90 * turn}deg)`}}><Tag bg={RED} fg="#fff" size={214}>{copy.wrong}</Tag></div></div>;
   }
-  const s = spr(f, fl, 8, 170), words = copy.different.slice(0, -1);
-  return <div style={box(0, 1216, place)}><div style={{transform: `rotate(${-7 + 10 * s}deg) rotateX(${-90 * (1 - s)}deg)`}}><Tag bg={LIME} fg={INK} size={108}>{words}<span style={{display: 'inline-block', transformOrigin: '50% 90%', transform: `rotate(${ring(f - fl - 5, 26, 0.75, 7)}deg) scale(${1 + ring(f - fl - 5, 0.3, 0.75, 6)})`}}>?</span></Tag></div></div>;
+  const s = spr(f, fl, 8, 170), words = copy.different.slice(0, -1), last = copy.different.at(-1);
+  return <div style={box(0, 1216, place)}><div style={{transform: `rotate(${-7 + 10 * s}deg) rotateX(${-90 * (1 - s)}deg)`}}><Tag bg={LIME} fg={INK} size={copy.tagSize ?? 108}>{words}<span style={{display: 'inline-block', transformOrigin: '50% 90%', transform: `rotate(${ring(f - fl - 5, 26, 0.75, 7)}deg) scale(${1 + ring(f - fl - 5, 0.3, 0.75, 6)})`}}>{last}</span></Tag></div></div>;
 };
 const Burst = ({f}) => {
   const d = f - HIT; if (d < 0 || d > 8) return null;
@@ -92,14 +93,14 @@ export const Page2 = ({f, copy}) => (
   <div style={{position: 'absolute', width: W, height: H, background: PAPER, color: INK, overflow: 'hidden'}}>
     <div style={box(84, 128, {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 74, lineHeight: 1.1})}>{MASTHEAD}</div>
     <div style={box(84, 226, {width: 912, height: 14, borderTop: `7px solid ${INK}`, borderBottom: `2px solid ${INK}`})} />
-    <div style={box(84, 1012, {width: 912, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 28, lineHeight: 1.3})}>Báo hư cấu, chỉ để minh họa</div>
+    <div style={box(84, 1012, {width: 912, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 28, lineHeight: 1.3})}>{copy.label ?? 'Báo hư cấu, chỉ để minh họa'}</div>
     <div style={box(84, 1060, {width: 912, height: 3, background: INK})} />
     <div style={box(84, 1092, {width: 590, height: 828, background: RED})} />
     <Bars x={710} y={1096} w={286} n={31} seed={1} />
     <Head f={f} copy={copy} />
     <svg width={W} height={H} style={box(0, 0)}><polyline points={PTS.map((p) => p.join(',')).join(' ')} fill="none" stroke={RED} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ink(f)} opacity={ink(f) > 0 ? 1 : 0} /></svg>
     <Phone f={f} />
-    {SAY.map((_, i) => <Bubble key={i} f={f} i={i} />)}
+    {SAY.map((_, i) => <Bubble key={i} f={f} i={i} say={copy.say} />)}
     <Burst f={f} /><Hand f={f} /><Verdict f={f} copy={copy} />
     <Img src={staticFile('grain.png')} style={box(0, 0, {width: W, height: H, mixBlendMode: 'multiply', opacity: 0.5})} />
   </div>
