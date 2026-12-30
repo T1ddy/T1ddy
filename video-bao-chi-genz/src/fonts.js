@@ -1,0 +1,10 @@
+import '@fontsource/playfair-display/900.css';
+import '@fontsource/playfair-display/500.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/800.css';
+import {continueRender, delayRender} from 'remotion';
+const h = delayRender('fonts');
+const s = 'ĐỌC BÁO chuyện ả ế ư gặp kể';
+Promise.all(['900 40px "Playfair Display"', '500 40px "Playfair Display"', '500 40px "Be Vietnam Pro"', '800 40px "Be Vietnam Pro"'].map((f) => document.fonts.load(f, s))).then(() => continueRender(h));
+export const SERIF = '"Playfair Display"';
+export const SANS = '"Be Vietnam Pro"';
