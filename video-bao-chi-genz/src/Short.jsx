@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, interpolate, spring, Easing} from 'remotion';
 import {SERIF, SANS} from './fonts';
+import {MASTHEAD} from './masthead';
 import {Page2, camera2} from './Page2';
 import T from './timeline.json';
 
@@ -23,7 +24,7 @@ const Paper1 = ({f, copy}) => {
   const sizes = copy.sizes ?? [280, 226, 164], tops = copy.tops ?? [262, 562, 822];
   return (
     <div style={{position: 'absolute', width: W, height: H, background: PAPER, color: INK, overflow: 'hidden'}}>
-      <div style={abs(84, 128, {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 74, lineHeight: 1.1})}>Nhật Báo Người Lớn</div>
+      <div style={abs(84, 128, {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 74, lineHeight: 1.1})}>{MASTHEAD}</div>
       <div style={abs(84, 226, {width: 912, height: 14, borderTop: `7px solid ${INK}`, borderBottom: `2px solid ${INK}`})} />
       <div style={abs(84, 1012, {width: 912, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 28, lineHeight: 1.3})}>Báo hư cấu, chỉ để minh họa</div>
       {copy.headline.map((t, i) => (

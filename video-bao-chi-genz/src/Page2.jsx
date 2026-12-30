@@ -3,6 +3,7 @@
 import React from 'react';
 import {Img, staticFile, spring, interpolate, Easing} from 'remotion';
 import {SERIF, SANS} from './fonts';
+import {MASTHEAD} from './masthead';
 import H2 from './hook2.json';
 
 const PAPER = '#ECE6D8', INK = '#17150F', LIME = '#D4F53C', RED = '#E0341B', W = 1080, H = 1920;
@@ -89,7 +90,7 @@ const Bars = ({x, y, w, n, seed}) => Array.from({length: n}, (_, i) => <div key=
 
 export const Page2 = ({f, copy}) => (
   <div style={{position: 'absolute', width: W, height: H, background: PAPER, color: INK, overflow: 'hidden'}}>
-    <div style={box(84, 128, {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 74, lineHeight: 1.1})}>Nhật Báo Người Lớn</div>
+    <div style={box(84, 128, {width: 912, textAlign: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 74, lineHeight: 1.1})}>{MASTHEAD}</div>
     <div style={box(84, 226, {width: 912, height: 14, borderTop: `7px solid ${INK}`, borderBottom: `2px solid ${INK}`})} />
     <div style={box(84, 1012, {width: 912, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 28, lineHeight: 1.3})}>Báo hư cấu, chỉ để minh họa</div>
     <div style={box(84, 1060, {width: 912, height: 3, background: INK})} />
