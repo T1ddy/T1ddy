@@ -1,5 +1,6 @@
 // Tập 2: "Ủa, tin này thật không?" (bản nháp lời thoại, các mẩu tin là hư cấu)
 export const copy2 = {
+  hook: 2,
   headline: ['SỐC!!!', 'CHIA SẺ', 'NGAY KẺO LỠ'],
   sizes: [234, 220, 132],
   tops: [304, 560, 828],

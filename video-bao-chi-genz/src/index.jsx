@@ -5,6 +5,6 @@ import {copy} from './copy';
 import {copy2} from './copy2';
 import T from './timeline.json';
 const line = z.object({section: z.string(), press: z.string(), talk: z.string(), reply: z.string()});
-const schema = z.object({headline: z.array(z.string()), sizes: z.array(z.number()).length(3).optional(), tops: z.array(z.number()).length(3).optional(), wrong: z.string(), different: z.string(), posts: z.array(line).length(6), payoff: z.array(z.string()), payoff2: z.array(z.string())});
+const schema = z.object({hook: z.literal(2).optional(), headline: z.array(z.string()), sizes: z.array(z.number()).length(3).optional(), tops: z.array(z.number()).length(3).optional(), wrong: z.string(), different: z.string(), posts: z.array(line).length(6), payoff: z.array(z.string()), payoff2: z.array(z.string())});
 const Ep = ({id, props}) => <Composition id={id} component={Short} schema={schema} defaultProps={props} durationInFrames={T.total} fps={T.fps} width={1080} height={1920} />;
 registerRoot(() => <><Ep id="Short" props={copy} /><Ep id="Tap2" props={copy2} /></>);

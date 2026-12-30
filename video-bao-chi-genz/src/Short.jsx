@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, interpolate, spring, Easing} from 'remotion';
 import {SERIF, SANS} from './fonts';
+import {Page2, camera2} from './Page2';
 import T from './timeline.json';
 
 const PAPER = '#ECE6D8', INK = '#17150F', NIGHT = '#121212', LIME = '#D4F53C', RED = '#E0341B';
@@ -15,7 +16,8 @@ const abs = (left, top, extra) => ({position: 'absolute', left, top, ...extra});
 const Bars = ({x, y, w, n, seed}) => Array.from({length: n}, (_, i) => (
   <div key={i} style={abs(x, y + i * 27, {height: 9, width: w * (i % 6 === 5 ? 0.55 : 0.9 + 0.1 * Math.abs(Math.sin(i * 7.3 + seed))), background: INK, opacity: 0.6})} />
 ));
-const Paper = ({f, copy}) => {
+const Paper = (p) => (p.copy.hook === 2 ? <Page2 {...p} /> : <Paper1 {...p} />);
+const Paper1 = ({f, copy}) => {
   const strike = ease(f, T.strike, T.strike + 11, 0, 1, Easing.out(Easing.quad));
   const w1 = pop(f, T.wrong), w2 = pop(f, T.different);
   const sizes = copy.sizes ?? [280, 226, 164], tops = copy.tops ?? [262, 562, 822];
@@ -123,12 +125,12 @@ export const Short = (copy) => {
   const settle = 1 - ease(f, T.different, T.cuts[0] - 6);              // back to full page before the cut
   const drop = spring({frame: f - T.loop, fps, config: {damping: 17, stiffness: 120}, durationInFrames: 30});
   return (
-    <AbsoluteFill style={{background: NIGHT}}>
-      {f < T.cuts[0] - 6 && <AbsoluteFill style={{transform: `scale(${1 + drift * settle})`, transformOrigin: '50% 36%'}}><Paper f={f} copy={copy} /></AbsoluteFill>}
+    <AbsoluteFill style={{background: copy.hook === 2 && f < T.cuts[0] - 6 ? '#E3DDCF' : NIGHT}}>
+      {f < T.cuts[0] - 6 && <AbsoluteFill style={copy.hook === 2 ? camera2(f) : {transform: `scale(${1 + drift * settle})`, transformOrigin: '50% 36%'}}><Paper f={f} copy={copy} /></AbsoluteFill>}
       {f >= T.cuts[0] - 6 && f < T.payoff + 1 && <Thread f={f} copy={copy} />}
       {f > T.payoff && <Payoff f={f} copy={copy} />}
       {f >= T.loop && <AbsoluteFill style={{transform: `translateY(${(1 - drop) * H}px) rotate(${(1 - drop) * 7}deg)`}}><Paper f={0} copy={copy} /></AbsoluteFill>}
-      <Audio src={staticFile('sound.wav')} />
+      <Audio src={staticFile(copy.hook === 2 ? 'sound2.wav' : 'sound.wav')} />
     </AbsoluteFill>
   );
 };

@@ -1,8 +1,10 @@
 """Grain, halftone picture and soundtrack, all computed (numpy + Pillow). Run from the project folder."""
-import json, wave
+import json, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 T = json.load(open('src/timeline.json')); rng = np.random.default_rng(7)
+EP = 2 if '2' in sys.argv[1:] else 1                                # 'python3 tools/make_assets.py 2' scores the episode 2 hook
+h = json.load(open('src/hook2.json')) if EP == 2 else None
 # grain
 g = np.clip(238 + rng.normal(0, 13, (960, 540)), 0, 255).astype(np.uint8)
 Image.fromarray(g).resize((1080, 1920), Image.BICUBIC).save('public/grain.png')
@@ -45,6 +47,7 @@ groove0, pay, loop = T['focus'][0], T['payoff'], T['loop']
 roots = [45, 45, 41, 43]                                             # Am, Am, F, G per 2 seconds
 for b in range(T['total'] // 15):
     f = b * 15; root = roots[(b // 4) % 4]; full = groove0 <= f < pay or pay + 15 <= f < loop
+    if h and h['strike'] - 4 < f < h['wrong']: continue             # the beat drops out while the pen works
     if f < T['cuts'][0] or full: put(f, kick(), .62)
     put(f + 7.5, hat(), .16, .3)
     if full:
@@ -52,7 +55,14 @@ for b in range(T['total'] // 15):
         put(f, hat(), .09, -.3); put(f, bass(root), .34); put(f + 11.25, bass(root + 12), .2)
         if b % 2 == 0: [put(f + 7.5, key(root + 12 + k), .075, p) for k, p in ((0, -.4), (3 if root == 45 else 4, 0), (7, .4))]
     elif f < T['cuts'][0]: put(f, bass(45), .26)
-put(T['strike'], swish(.38), .34); put(T['wrong'], thud(), .75); put(T['different'], thud(), .6)
+if h:
+    for i, p in enumerate(h['pops']): put(p, blip(70 + i), .2 + .012 * i, (-.5, .5)[i % 2]); put(p, hat(), .1)
+    squeak = lambda s, a, b: noise(s, a, b) * np.sin(np.pi * t(s) / s) ** .5
+    put(h['strike'] - 7, swish(.28), .4)
+    for k in (0, 5, 9): put(h['strike'] + k, squeak(.12, 1500, 4200), .42, (-.3, .3, 0)[k // 4])
+    put(h['wrong'] - 5, swish(.2), .4); put(h['wrong'], thud(), 1.15); put(h['wrong'], noise(.35, 60, 420) * np.exp(-t(.35) * 12), .6)
+    put(h['flip'] - 4, swish(.2), .4); put(h['flip'], clap(), .4); put(h['flip'] + 3, blip(81), .3); put(h['flip'] + 6, blip(88), .3)
+else: put(T['strike'], swish(.38), .34); put(T['wrong'], thud(), .75); put(T['different'], thud(), .6)
 for c in T['cuts']: put(c - 1, snip(), .5)
 put(T['split'], swish(.6), .4)
 for i, a in enumerate(T['focus']):
@@ -64,4 +74,4 @@ put(pay - 9, swish(.35), .4); put(pay, thud(), .8)
 put(loop, swish(.5), .42); put(loop + 14, thud(), .55)
 mixb = np.tanh(mixb * 1.15); mixb *= .84 / abs(mixb).max()
 e = int(.02 * SR); mixb[-e:] *= np.linspace(1, 0, e)[:, None]
-w = wave.open('public/sound.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mixb * 32767).astype('<i2').tobytes()); w.close()
+w = wave.open('public/sound2.wav' if EP == 2 else 'public/sound.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mixb * 32767).astype('<i2').tobytes()); w.close()
