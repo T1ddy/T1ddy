@@ -47,27 +47,29 @@ const Sticker = ({s, rot, bg, fg, size, top, children}) => (
 );
 
 // ---- the page, cut into four, becomes the thread
-const PITCH = 650, CARD = {x: 214, w: 746, h: 450}, FOCUS_Y = 560;
+const PITCH = 610, CARD = {x: 214, w: 746, h: 404}, FOCUS_Y = 640;
 const cam = (f) => T.focus.slice(1).reduce((y, at, i) => mix(y, (i + 1) * PITCH, ease(f, at - 11, at + 3)), 0);
 const Post = ({f, i, copy}) => {
   const p = copy.posts[i], at = T.focus[i];
-  const m = ease(f, T.split + i * 2, T.split + 19 + i * 2);           // strip -> card
+  const m = i > 3 ? 1 : ease(f, T.split + i * 2, T.split + 19 + i * 2);           // strip -> card
   const nudge = ease(f, T.cuts[Math.min(i, 2)], T.cuts[Math.min(i, 2)] + 5) * (i % 2 ? 22 : -22) * (1 - m);
   const x = mix(0, CARD.x, m) + nudge, y = mix(i * 480, FOCUS_Y + i * PITCH, m) - cam(f);
   const w = mix(W, CARD.w, m), h = mix(480, CARD.h, m);
-  if (y > H + 40 || y + h + 200 < 0) return null;
+  if ((i > 3 && f < T.split + 20) || y > H + 40 || y + h + 200 < 0) return null;
   const struck = ease(f, at + 6, at + 14, 0, 1, Easing.out(Easing.quad));
-  const words = p.talk.split(' '), r = pop(f, at + 33);
+  const words = p.talk.split(' '), r = pop(f, at + T.reply);
   return (
     <>
       <div style={abs(x, y, {width: w, height: h, borderRadius: 40 * m, overflow: 'hidden', background: PAPER, color: INK})}>
         {m < 1 && <div style={{position: 'absolute', left: 0, top: -i * 480, opacity: 1 - ease(m, 0.35, 0.8)}}><Paper f={f} copy={copy} /></div>}
         <div style={abs(44, 38, {width: CARD.w - 88, opacity: ease(m, 0.6, 1)})}>
-          <span style={{fontFamily: SERIF, fontWeight: 500, fontSize: 41, lineHeight: 1.25, whiteSpace: 'nowrap', position: 'relative', opacity: 1 - 0.45 * struck}}>
+          <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 46, lineHeight: 1.2, marginBottom: 6}}>{p.section}</div>
+          <span style={{fontFamily: SERIF, fontWeight: 500, fontSize: 41, lineHeight: 1.25, whiteSpace: 'nowrap', position: 'relative', opacity: 1 - 0.35 * struck}}>
             {p.press}
             <span style={abs(-6, '54%', {height: 5, width: `calc(${struck * 100}% + ${12 * struck}px)`, background: RED})} />
           </span>
-          <div style={{marginTop: 24, fontFamily: SANS, fontWeight: 800, fontSize: 80, lineHeight: 1.17, letterSpacing: '-0.035em'}}>
+          <div style={abs(0, 142, {opacity: 1 - ease(f, at + 2, at + 9)})}><Bars x={0} y={0} w={650} n={7} seed={i} /></div>
+          <div style={{marginTop: 18, textWrap: 'balance', fontFamily: SANS, fontWeight: 800, fontSize: 80, lineHeight: 1.17, letterSpacing: '-0.035em'}}>
             {words.map((t, k) => {
               const s = pop(f, at + 9 + k * 2, 15, 260);
               return <span key={k} style={{display: 'inline-block', marginRight: '0.22em', opacity: Math.min(1, s * 2), transform: `translateY(${(1 - s) * 34}px)`}}>{t}</span>;
@@ -75,23 +77,23 @@ const Post = ({f, i, copy}) => {
           </div>
         </div>
       </div>
-      {f >= at + 33 && (
+      {f >= at + T.reply && (
         <div style={abs(CARD.x, y + CARD.h + 26, {width: CARD.w, display: 'flex', justifyContent: 'flex-end'})}>
           <div style={{transformOrigin: '100% 0%', transform: `scale(${r})`, background: LIME, color: INK, fontFamily: SANS, fontWeight: 500, fontSize: 50, lineHeight: 1.2, padding: '20px 36px 26px', borderRadius: '44px 8px 44px 44px', whiteSpace: 'nowrap'}}>{p.reply}</div>
         </div>
       )}
-      <div style={abs(98, y, {width: 88, height: 88, borderRadius: 44, background: i % 2 ? PAPER : LIME, color: INK, transform: `scale(${pop(f, T.split + 16 + i * 3)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 54, paddingBottom: 8, boxSizing: 'border-box'})}>{'BÁO!'[i]}</div>
+      <div style={abs(98, y, {width: 88, height: 88, borderRadius: 44, background: i % 2 ? PAPER : LIME, color: INK, transform: `scale(${pop(f, T.split + 16 + i * 3)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontWeight: 900, fontSize: 54, paddingBottom: 8, boxSizing: 'border-box'})}>{'BÁOCHÍ'[i]}</div>
     </>
   );
 };
 const Thread = ({f, copy}) => {
-  const grow = ease(f, T.split + 18, T.focus[3] + 20, 0, 1, Easing.linear);
+  const grow = ease(f, T.split + 18, T.focus.at(-1) + 20, 0, 1, Easing.linear);
   const flood = ease(f, T.payoff - 9, T.payoff + 1, 0, 1, Easing.in(Easing.cubic));
-  const top = FOCUS_Y + 44 - cam(f), len = Math.max(0, grow * (3 * PITCH + 1200));
+  const top = FOCUS_Y + 44 - cam(f), len = Math.max(0, grow * (5 * PITCH + 1200));
   return (
     <AbsoluteFill style={{background: NIGHT}}>
       <div style={abs(138, top, {width: 8, height: len, background: LIME, borderRadius: 4})} />
-      {[0, 1, 2, 3].map((i) => <Post key={i} f={f} i={i} copy={copy} />)}
+      {copy.posts.map((_, i) => <Post key={i} f={f} i={i} copy={copy} />)}
       {T.cuts.map((c, i) => f >= c - 6 && f < c + 2 && (
         <div key={c} style={abs(0, (i + 1) * 480 - 5, {height: 10, width: W * ease(f, c - 6, c, 0, 1, Easing.linear), background: LIME})} />
       ))}

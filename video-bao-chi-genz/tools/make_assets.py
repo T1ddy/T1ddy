@@ -58,7 +58,7 @@ put(T['split'], swish(.6), .4)
 for i, a in enumerate(T['focus']):
     if i: put(a - 11, swish(.4), .2)
     put(a + 6, swish(.2), .16); [put(a + 9 + k * 2, blip(76 + (k % 3)), .05) for k in range(6)]
-    put(a + 33, blip(81), .26); put(a + 36, blip(88), .24)
+    put(a + T['reply'], blip(81), .26); put(a + T['reply'] + 3, blip(88), .24)
 put(pay - 9, swish(.35), .4); put(pay, thud(), .8)
 [put(pay, key(m), .12) for m in (57, 64, 69, 72)]; [put(T['payoff2'], key(m), .11) for m in (60, 64, 67, 72)]
 put(loop, swish(.5), .42); put(loop + 14, thud(), .55)
