@@ -1,0 +1,189 @@
+{
+ "purse": {
+  "value": "$100,000",
+  "sources": [],
+  "example": true,
+  "note": "Tiền thưởng giả định, chọn số tròn cho dễ theo dõi"
+ },
+ "mgr": {
+  "value": "20% 10% 30%",
+  "sources": [
+   "https://dougfischer3.substack.com/p/ringside-where-does-the-money-go"
+  ],
+  "primary": true
+ },
+ "mgr_eg": {
+  "value": "$20,000 $80,000",
+  "sources": [],
+  "example": true,
+  "note": "100.000 x 20%; còn 80.000"
+ },
+ "cap": {
+  "value": "a third (33 1/3%)",
+  "sources": [
+   "https://www.leg.state.nv.us/nac/NAC-467.html"
+  ],
+  "primary": true
+ },
+ "trainer": {
+  "value": "10%",
+  "sources": [
+   "https://dougfischer3.substack.com/p/ringside-where-does-the-money-go",
+   "https://compound.ie/sport/boxing/how-professional-boxers-get-paid/"
+  ],
+  "primary": false
+ },
+ "trainer_eg": {
+  "value": "$10,000 $70,000",
+  "sources": [],
+  "example": true,
+  "note": "100.000 x 10%; còn 70.000"
+ },
+ "cut": {
+  "value": "2%",
+  "sources": [
+   "https://dougfischer3.substack.com/p/ringside-where-does-the-money-go"
+  ],
+  "primary": true
+ },
+ "cut_eg": {
+  "value": "$2,000 $68,000",
+  "sources": [],
+  "example": true,
+  "note": "100.000 x 2%; còn 68.000"
+ },
+ "belt": {
+  "value": "3%",
+  "sources": [
+   "https://www.wboboxing.com/wp-content/uploads/2020/02/WBO-Regulations-of-World-Championship-Contests21830.pdf"
+  ],
+  "primary": true
+ },
+ "belt_eg": {
+  "value": "$3,000 $65,000",
+  "sources": [],
+  "example": true,
+  "note": "100.000 x 3%; còn 65.000"
+ },
+ "belts": {
+  "value": "4 12%",
+  "sources": [
+   "https://dougfischer3.substack.com/p/ringside-where-does-the-money-go"
+  ],
+  "primary": true
+ },
+ "spar": {
+  "value": "$1,000",
+  "sources": [
+   "https://compound.ie/sport/boxing/how-professional-boxers-get-paid/"
+  ],
+  "primary": true
+ },
+ "camp": {
+  "value": "8 $15,000 $50,000",
+  "sources": [],
+  "example": true,
+  "note": "Giả định trại tập 8 tuần hết 15.000: tập đối kháng, đi lại, ăn ở. Còn 50.000"
+ },
+ "half": {
+  "value": "50% $50,000 $100,000",
+  "sources": [],
+  "example": true,
+  "note": "50.000 / 100.000"
+ },
+ "setax": {
+  "value": "15.3%",
+  "sources": [
+   "https://www.ssa.gov/oact/cola/cbb.html"
+  ],
+  "primary": true
+ },
+ "irs": {
+  "value": "$16,100 10% 12%",
+  "sources": [
+   "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+  ],
+  "primary": true
+ },
+ "tax": {
+  "value": "$10,500 $39,500",
+  "sources": [],
+  "example": true,
+  "note": "Người Mỹ độc thân, không thu nhập khác, năm thuế 2026, chưa tính giảm trừ khác. SE 7065 + thuế liên bang 3396; giữ 39539"
+ },
+ "week": {
+  "value": "$760 $39,500 52",
+  "sources": [],
+  "example": true,
+  "note": "39.500 / 52 = 760"
+ },
+ "ring": {
+  "value": "35% 50%",
+  "sources": [
+   "https://dougfischer3.substack.com/p/ringside-where-does-the-money-go"
+  ],
+  "primary": true
+ },
+ "ortiz": {
+  "value": "2011 $2 million",
+  "sources": [
+   "https://www.mlive.com/mayweather/2011/09/victor_ortizs_purse_set_at_2_m.html",
+   "https://www.badlefthook.com/2011/9/16/2430399/mayweather-vs-ortiz-purse-report-floyd-guaranteed-25-million-ortiz-2-million"
+  ],
+  "primary": false
+ },
+ "claim": {
+  "value": "$200,000",
+  "sources": [
+   "https://athlonsports.com/boxing/victor-ortiz-claims-3-3-million-floyd-mayweather-payday-shrunk-by-an-astonishing-94"
+  ],
+  "primary": true
+ },
+ "law": {
+  "value": "2000",
+  "sources": [
+   "https://www.govinfo.gov/content/pkg/PLAW-106publ210/html/PLAW-106publ210.htm"
+  ],
+  "primary": true
+ },
+ "min": {
+  "value": "2026 $200",
+  "sources": [
+   "https://www.espn.com/boxing/story/_/id/50745271/trump-signs-ali-boxing-act-minimum-earnings-benefits",
+   "https://www.washingtonpost.com/sports/boxing-mma/2026/12/10/trump-boxing-federal-law/406129b0-f4f6-11f1-86fa-1c77a3d526b5_story.html"
+  ],
+  "primary": false
+ },
+ "four": {
+  "value": "$800 4",
+  "sources": [],
+  "example": true,
+  "note": "4 hiệp x 200"
+ },
+ "max": {
+  "value": "$36,700",
+  "sources": [],
+  "example": true,
+  "note": "Quản lý lấy một phần ba (33.333): 100.000 - 33.333 - 10.000 - 2.000 - 3.000 - 15.000 = 36.667"
+ },
+ "mil": {
+  "value": "$1 million $390,000 39%",
+  "sources": [
+   "https://dougfischer3.substack.com/p/ringside-where-does-the-money-go"
+  ],
+  "primary": true
+ },
+ "promo": {
+  "value": "10% 25%",
+  "sources": [
+   "https://dougfischer3.substack.com/p/ringside-where-does-the-money-go"
+  ],
+  "primary": true
+ },
+ "order": {
+  "value": "20% $100,000 $20,000 $15,000 $17,000 $3,000",
+  "sources": [],
+  "example": true,
+  "note": "20% x 100.000 = 20.000; 20% x (100.000 - 15.000) = 17.000; lệch 3.000"
+ }
+}

@@ -1,0 +1,554 @@
+[
+ {
+  "id": "o1",
+  "en": "A boxer wins the biggest fight of his life. The papers say he made $100,000.",
+  "vi": "Một võ sĩ thắng trận lớn nhất đời. Báo viết anh kiếm được 100.000 đô.",
+  "facts": [
+   "purse"
+  ]
+ },
+ {
+  "id": "o2",
+  "en": "By the time everybody else has been paid, he has made about $760 a week.",
+  "vi": "Đến khi mọi người khác được trả xong, anh kiếm được khoảng 760 đô một tuần.",
+  "facts": [
+   "week",
+   "tax"
+  ],
+  "pause": 0.5
+ },
+ {
+  "id": "o3",
+  "en": "Nobody robbed him. Nobody broke a law. This is the business working exactly as designed.",
+  "vi": "Không ai cướp của anh. Không ai phạm luật. Đây là cách nghề này vận hành, đúng như thiết kế.",
+  "facts": []
+ },
+ {
+  "id": "o4",
+  "en": "So let's do something the headlines never do. Let's follow the money out of the door, one hand at a time.",
+  "vi": "Vậy hãy làm điều mà tít báo không bao giờ làm: đi theo đồng tiền ra khỏi cửa, qua từng bàn tay.",
+  "facts": [],
+  "pause": 0.5
+ },
+ {
+  "id": "r1",
+  "en": "First, the rules. Our boxer is made up. The cuts are not.",
+  "vi": "Trước hết là luật chơi. Võ sĩ này là hư cấu. Các khoản bị cắt thì có thật.",
+  "facts": []
+ },
+ {
+  "id": "r2",
+  "en": "Every contract is different, so I'm using common rates, and every source is in the description.",
+  "vi": "Mỗi hợp đồng một khác, nên mình dùng mức phổ biến, và mọi nguồn đều nằm ở phần mô tả.",
+  "facts": []
+ },
+ {
+  "id": "r3",
+  "en": "On the table, $100,000. Title fight. Las Vegas. He won.",
+  "vi": "Trên bàn là 100.000 đô. Trận tranh đai. Las Vegas. Anh đã thắng.",
+  "facts": [
+   "purse"
+  ],
+  "pause": 0.4
+ },
+ {
+  "id": "m1",
+  "en": "The first hand belongs to the manager.",
+  "vi": "Bàn tay đầu tiên là của người quản lý.",
+  "facts": []
+ },
+ {
+  "id": "m2",
+  "en": "The manager finds the fights, argues about the money, and answers the phone at two in the morning.",
+  "vi": "Quản lý tìm trận, mặc cả tiền, và nghe điện thoại lúc hai giờ sáng.",
+  "facts": []
+ },
+ {
+  "id": "m3",
+  "en": "The Ring magazine puts the usual cut somewhere between 10% and 30%.",
+  "vi": "Tạp chí The Ring cho biết mức thường gặp nằm đâu đó giữa 10% và 30%.",
+  "facts": [
+   "mgr"
+  ]
+ },
+ {
+  "id": "m4",
+  "en": "In Nevada, the rules stop managers at one third of what the fighter earns in the ring. One third. That's the limit, not a typo.",
+  "vi": "Ở Nevada, luật chặn phần của quản lý ở một phần ba số tiền võ sĩ kiếm trên võ đài. Một phần ba. Đó là mức trần, không phải gõ nhầm.",
+  "facts": [
+   "cap"
+  ]
+ },
+ {
+  "id": "m5",
+  "en": "We'll be kind and say 20%. That's $20,000. Now there's $80,000 on the table.",
+  "vi": "Ta tử tế một chút, tính 20%. Tức là 20.000 đô. Trên bàn còn 80.000.",
+  "facts": [
+   "mgr",
+   "mgr_eg"
+  ]
+ },
+ {
+  "id": "m6",
+  "en": "Notice something. That cut came off the top. Before rent. Before tax. Before a single bandage.",
+  "vi": "Để ý nhé. Khoản đó cắt từ trên đỉnh. Trước tiền nhà. Trước thuế. Trước cả một miếng băng gạc.",
+  "facts": [],
+  "pause": 0.4
+ },
+ {
+  "id": "t1",
+  "en": "Second hand. The trainer.",
+  "vi": "Bàn tay thứ hai. Huấn luyện viên.",
+  "facts": []
+ },
+ {
+  "id": "t2",
+  "en": "This is the person who actually taught him to fight, and the traditional number is 10%.",
+  "vi": "Đây mới là người dạy anh đánh, và con số truyền thống là 10%.",
+  "facts": [
+   "trainer"
+  ]
+ },
+ {
+  "id": "t3",
+  "en": "Another $10,000. We're at $70,000.",
+  "vi": "Thêm 10.000 đô. Còn 70.000.",
+  "facts": [
+   "trainer_eg"
+  ]
+ },
+ {
+  "id": "t4",
+  "en": "If you ask me, this is the best money he spends all year. Hold on to that thought.",
+  "vi": "Theo mình, đây là khoản đáng tiền nhất anh chi cả năm. Giữ ý này lại nhé.",
+  "facts": [],
+  "pause": 0.4
+ },
+ {
+  "id": "c1",
+  "en": "Third hand. The cutman.",
+  "vi": "Bàn tay thứ ba. Người cầm máu.",
+  "facts": []
+ },
+ {
+  "id": "c2",
+  "en": "One minute. That's how long he gets between rounds to close a wound with a cotton swab, some pressure, and very calm hands.",
+  "vi": "Một phút. Đó là thời gian giữa hai hiệp để anh ta khép vết thương bằng que bông, lực ép và đôi tay rất bình tĩnh.",
+  "facts": []
+ },
+ {
+  "id": "c3",
+  "en": "Some charge a flat fee. The Ring's example uses 2%, so that's $2,000. We're at $68,000.",
+  "vi": "Có người lấy giá cố định. Ví dụ của The Ring dùng 2%, tức 2.000 đô. Còn 68.000.",
+  "facts": [
+   "cut",
+   "cut_eg"
+  ],
+  "pause": 0.4
+ },
+ {
+  "id": "b1",
+  "en": "Now my favorite. The belt.",
+  "vi": "Giờ đến khoản mình thích nhất. Cái đai.",
+  "facts": []
+ },
+ {
+  "id": "b2",
+  "en": "You'd think winning a world title comes with a prize. It comes with an invoice.",
+  "vi": "Bạn tưởng vô địch thế giới sẽ được thưởng. Không, bạn được nhận hóa đơn.",
+  "facts": [],
+  "pause": 0.4
+ },
+ {
+  "id": "b3",
+  "en": "The organization that owns the belt charges a sanctioning fee. The boxer pays it.",
+  "vi": "Tổ chức sở hữu cái đai thu một khoản phí công nhận. Người trả là võ sĩ.",
+  "facts": []
+ },
+ {
+  "id": "b4",
+  "en": "In the World Boxing Organization's rule book, it's 3% of the purse. $3,000. We're at $65,000.",
+  "vi": "Trong bộ luật của WBO, phí là 3% tiền thưởng. 3.000 đô. Còn 65.000.",
+  "facts": [
+   "belt",
+   "belt_eg"
+  ]
+ },
+ {
+  "id": "b5",
+  "en": "And if you hold all 4 major belts, The Ring points out that you can pay all four. That's 12%, for being too good at your job.",
+  "vi": "Còn nếu giữ cả 4 đai lớn, The Ring lưu ý bạn có thể phải trả cả bốn. Tức 12%, chỉ vì làm việc quá giỏi.",
+  "facts": [
+   "belts"
+  ],
+  "pause": 0.5
+ },
+ {
+  "id": "k1",
+  "en": "So far we've only paid people who take a percentage. Now come the receipts.",
+  "vi": "Đến giờ ta mới trả những người ăn phần trăm. Giờ đến lượt hóa đơn.",
+  "facts": []
+ },
+ {
+  "id": "k2",
+  "en": "Training camp. Say, 8 weeks.",
+  "vi": "Trại tập. Cứ cho là 8 tuần.",
+  "facts": [
+   "camp"
+  ]
+ },
+ {
+  "id": "k3",
+  "en": "You need people to punch you. They would like to be paid for that.",
+  "vi": "Bạn cần người đến đấm mình. Họ cũng muốn được trả tiền cho việc đó.",
+  "facts": []
+ },
+ {
+  "id": "k4",
+  "en": "Good sparring partners can start around $1,000 a week, each, before you've fed anybody.",
+  "vi": "Bạn tập tốt có thể từ khoảng 1.000 đô một tuần mỗi người, trước khi bạn cho ai ăn.",
+  "facts": [
+   "spar"
+  ]
+ },
+ {
+  "id": "k5",
+  "en": "Then flights. Beds. Food. A gym. A strength coach. Medical tests.",
+  "vi": "Rồi vé máy bay. Chỗ ngủ. Đồ ăn. Phòng tập. Huấn luyện viên thể lực. Xét nghiệm.",
+  "facts": []
+ },
+ {
+  "id": "k6",
+  "en": "Nobody publishes a standard bill, so this number is mine. $15,000, and that is a careful camp, not a fancy one.",
+  "vi": "Không ai công bố hóa đơn chuẩn, nên con số này là của mình. 15.000 đô, và đó là một trại tập dè sẻn, không hề sang.",
+  "facts": [
+   "camp"
+  ]
+ },
+ {
+  "id": "k7",
+  "en": "Here's the cruel part. Most of that is spent before the fight. If he gets hurt in the last week, the receipts don't disappear. The purse does.",
+  "vi": "Phần tàn nhẫn đây. Hầu hết số đó phải chi trước trận. Nếu anh chấn thương ở tuần cuối, hóa đơn không biến mất. Tiền thưởng thì có.",
+  "facts": [],
+  "pause": 0.5
+ },
+ {
+  "id": "h1",
+  "en": "So, $50,000 left. Exactly half.",
+  "vi": "Vậy là còn 50.000 đô. Đúng một nửa.",
+  "facts": [
+   "half"
+  ],
+  "pause": 0.4
+ },
+ {
+  "id": "h2",
+  "en": "And he hasn't met the last guest yet.",
+  "vi": "Mà anh còn chưa gặp vị khách cuối cùng.",
+  "facts": [],
+  "pause": 0.6
+ },
+ {
+  "id": "x1",
+  "en": "A boxer usually isn't an employee. No company takes tax out of his check. No company adds anything, either.",
+  "vi": "Võ sĩ thường không phải nhân viên. Không công ty nào trừ thuế giúp anh. Cũng chẳng công ty nào góp thêm gì.",
+  "facts": []
+ },
+ {
+  "id": "x2",
+  "en": "So in America he pays both halves of Social Security and Medicare himself. That's 15.3% on most of his profit.",
+  "vi": "Nên ở Mỹ, anh tự trả cả hai nửa An sinh xã hội và Medicare. Tức 15,3% trên phần lớn lợi nhuận.",
+  "facts": [
+   "setax"
+  ]
+ },
+ {
+  "id": "x3",
+  "en": "Then comes regular income tax.",
+  "vi": "Rồi mới đến thuế thu nhập thông thường.",
+  "facts": [
+   "irs"
+  ]
+ },
+ {
+  "id": "x4",
+  "en": "I ran it for a single man with no other income. Roughly $10,500 to the federal government. Zero state tax if he lives in Nevada.",
+  "vi": "Mình tính cho một người độc thân, không thu nhập khác. Khoảng 10.500 đô cho chính phủ liên bang. Không thuế tiểu bang nếu anh sống ở Nevada.",
+  "facts": [
+   "tax",
+   "irs"
+  ]
+ },
+ {
+  "id": "x5",
+  "en": "A good accountant could shave that down. A bad one could make it a documentary.",
+  "vi": "Kế toán giỏi có thể giảm bớt. Kế toán dở có thể biến nó thành phim tài liệu.",
+  "facts": []
+ },
+ {
+  "id": "x6",
+  "en": "He keeps about $39,500.",
+  "vi": "Anh giữ được khoảng 39.500 đô.",
+  "facts": [
+   "tax"
+  ],
+  "pause": 0.6
+ },
+ {
+  "id": "w1",
+  "en": "And that isn't a horror story. The Ring says fighters typically walk away with 35% to 50% of the purse you read about. Our guy is normal.",
+  "vi": "Và đó chưa phải chuyện kinh dị. The Ring nói võ sĩ thường mang về 35% đến 50% số tiền bạn đọc trên báo. Anh chàng này hoàn toàn bình thường.",
+  "facts": [
+   "ring"
+  ]
+ },
+ {
+  "id": "w2",
+  "en": "Now, a big fight like this might come once a year. Divide $39,500 by 52 weeks.",
+  "vi": "Một trận lớn thế này có khi mỗi năm một lần. Lấy 39.500 đô chia cho 52 tuần.",
+  "facts": [
+   "week"
+  ]
+ },
+ {
+  "id": "w3",
+  "en": "$760 a week.",
+  "vi": "760 đô một tuần.",
+  "facts": [
+   "week"
+  ],
+  "pause": 0.8
+ },
+ {
+  "id": "w4",
+  "en": "To be hit in the head, professionally, by somebody who trained two months to do it well.",
+  "vi": "Để bị đánh vào đầu, một cách chuyên nghiệp, bởi người đã tập hai tháng để làm việc đó cho giỏi.",
+  "facts": [],
+  "pause": 0.6
+ },
+ {
+  "id": "v1",
+  "en": "Let's make it worse.",
+  "vi": "Giờ làm cho tệ hơn nhé.",
+  "facts": []
+ },
+ {
+  "id": "v2",
+  "en": "Give him a manager who takes the legal maximum, one third. Same trainer, same belt, same camp. About $36,700 is left. And that's before tax.",
+  "vi": "Cho anh một quản lý lấy đúng mức trần, một phần ba. Vẫn huấn luyện viên đó, cái đai đó, trại tập đó. Còn khoảng 36.700 đô. Mà chưa tính thuế.",
+  "facts": [
+   "max",
+   "cap"
+  ]
+ },
+ {
+  "id": "v3",
+  "en": "Same fight. Same win. Same headline.",
+  "vi": "Vẫn trận đó. Vẫn chiến thắng đó. Vẫn tít báo đó.",
+  "facts": [],
+  "pause": 0.5
+ },
+ {
+  "id": "v4",
+  "en": "Now make it bigger. The Ring ran the numbers on a $1 million purse, and its fighter kept $390,000. That's 39%.",
+  "vi": "Giờ cho to hơn. The Ring tính thử với tiền thưởng 1 triệu đô, và võ sĩ của họ giữ được 390.000. Tức 39%.",
+  "facts": [
+   "mil"
+  ]
+ },
+ {
+  "id": "v5",
+  "en": "So in that example, a bigger fight didn't buy him a bigger share. It bought him a bigger table, with the same people sitting at it.",
+  "vi": "Vậy trong ví dụ đó, trận lớn hơn không mua được phần chia lớn hơn. Nó mua một cái bàn to hơn, với đúng những người cũ ngồi quanh.",
+  "facts": []
+ },
+ {
+  "id": "v6",
+  "en": "And I left somebody out. The promoter. If that cut isn't settled when the fight is made, The Ring says it can take another 10% to 25%.",
+  "vi": "Mà mình còn bỏ sót một người. Nhà tổ chức. Nếu phần đó không chốt lúc lập trận, The Ring nói nó có thể lấy thêm 10% đến 25%.",
+  "facts": [
+   "promo"
+  ]
+ },
+ {
+  "id": "v7",
+  "en": "Some hands only show up when you forget to ask who's coming.",
+  "vi": "Có những bàn tay chỉ xuất hiện khi bạn quên hỏi ai sẽ đến.",
+  "facts": [],
+  "pause": 0.6
+ },
+ {
+  "id": "z1",
+  "en": "Does this happen to famous fighters? Here's one who says it did.",
+  "vi": "Chuyện này có xảy ra với võ sĩ nổi tiếng không? Đây là một người nói là có.",
+  "facts": []
+ },
+ {
+  "id": "z2",
+  "en": "In 2011, Victor Ortiz fought Floyd Mayweather. His purse, on file with Nevada, was $2 million.",
+  "vi": "Năm 2011, Victor Ortiz đấu với Floyd Mayweather. Tiền thưởng của anh, theo hồ sơ ở Nevada, là 2 triệu đô.",
+  "facts": [
+   "ortiz"
+  ]
+ },
+ {
+  "id": "z3",
+  "en": "Years later, Ortiz said he cleared about $200,000.",
+  "vi": "Nhiều năm sau, Ortiz nói anh thực nhận khoảng 200.000 đô.",
+  "facts": [
+   "claim"
+  ]
+ },
+ {
+  "id": "z4",
+  "en": "That's his account. I haven't found paperwork that confirms it, so treat it as his side of the story.",
+  "vi": "Đó là lời kể của anh. Mình chưa tìm được giấy tờ xác nhận, nên hãy coi đây là câu chuyện từ phía anh.",
+  "facts": []
+ },
+ {
+  "id": "z5",
+  "en": "But look at what he describes. Not one big thief. Just a lot of deductions, and a check that arrived smaller than the number in his head.",
+  "vi": "Nhưng hãy nhìn điều anh mô tả. Không phải một tên trộm lớn. Chỉ là rất nhiều khoản trừ, và tấm séc nhỏ hơn con số trong đầu anh.",
+  "facts": []
+ },
+ {
+  "id": "z6",
+  "en": "That's the real trap. Not the cuts. The surprise.",
+  "vi": "Đó mới là cái bẫy thật. Không phải các khoản cắt. Mà là sự bất ngờ.",
+  "facts": [],
+  "pause": 0.7
+ },
+ {
+  "id": "l1",
+  "en": "There's a law about surprises. Since 2000, American promoters have had to tell a boxer what they're making from his fight, and what they're charging him.",
+  "vi": "Có luật về sự bất ngờ đó. Từ năm 2000, nhà tổ chức ở Mỹ phải cho võ sĩ biết họ kiếm được gì từ trận đấu và đang tính phí anh những gì.",
+  "facts": [
+   "law"
+  ]
+ },
+ {
+  "id": "l2",
+  "en": "And in December 2026, a new law set a minimum: $200 a round, once it takes effect.",
+  "vi": "Và tháng 12 năm 2026, một luật mới đặt mức tối thiểu: 200 đô mỗi hiệp, khi có hiệu lực.",
+  "facts": [
+   "min"
+  ]
+ },
+ {
+  "id": "l3",
+  "en": "For a beginner in a 4 round fight, that's $800. Before the hands start arriving.",
+  "vi": "Với người mới đánh trận 4 hiệp, đó là 800 đô. Trước khi những bàn tay bắt đầu tìm đến.",
+  "facts": [
+   "four"
+  ],
+  "pause": 0.5
+ },
+ {
+  "id": "p1",
+  "en": "So here's how I think about it now.",
+  "vi": "Nên giờ mình nghĩ về chuyện này thế này.",
+  "facts": []
+ },
+ {
+  "id": "p2",
+  "en": "A purse is not a salary. A purse is revenue.",
+  "vi": "Tiền thưởng không phải tiền lương. Tiền thưởng là doanh thu.",
+  "facts": [],
+  "pause": 0.6
+ },
+ {
+  "id": "p3",
+  "en": "The boxer isn't the worker. He's a small company, with a payroll, a travel budget, a tax bill, and one product that bruises.",
+  "vi": "Võ sĩ không phải người làm thuê. Anh là một công ty nhỏ, có bảng lương, tiền đi lại, hóa đơn thuế, và một sản phẩm biết bầm tím.",
+  "facts": []
+ },
+ {
+  "id": "p4",
+  "en": "The ones who go broke often spend the revenue. The ones who don't, spend the profit.",
+  "vi": "Người phá sản thường tiêu doanh thu. Người không phá sản thì tiêu lợi nhuận.",
+  "facts": []
+ },
+ {
+  "id": "p5",
+  "en": "Remember the trainer? Best money of the year, because he makes the next purse bigger. A gold chain doesn't.",
+  "vi": "Nhớ ông huấn luyện viên chứ? Khoản đáng tiền nhất năm, vì ông làm trận sau có giá hơn. Dây chuyền vàng thì không.",
+  "facts": [],
+  "pause": 0.4
+ },
+ {
+  "id": "q1",
+  "en": "So if you were the boxer, what would you actually do?",
+  "vi": "Vậy nếu bạn là võ sĩ, bạn sẽ làm gì?",
+  "facts": []
+ },
+ {
+  "id": "q2",
+  "en": "One. Read the deductions before you sign, not after you bleed. Ask for a single page: every cut, who gets it, and whether it comes off the top or after expenses.",
+  "vi": "Một. Đọc các khoản trừ trước khi ký, đừng đợi đến lúc chảy máu. Đòi đúng một trang giấy: từng khoản cắt, ai nhận, và cắt từ trên đỉnh hay sau khi trừ chi phí.",
+  "facts": []
+ },
+ {
+  "id": "q3",
+  "en": "That last part is real money. 20% of $100,000 is $20,000. Pay the $15,000 camp first, and the same 20% is $17,000. One line in a contract, worth $3,000.",
+  "vi": "Ý cuối đó là tiền thật. 20% của 100.000 là 20.000. Trả 15.000 tiền trại tập trước, thì cũng 20% đó chỉ còn 17.000. Một dòng trong hợp đồng, đáng giá 3.000 đô.",
+  "facts": [
+   "order"
+  ],
+  "pause": 0.4
+ },
+ {
+  "id": "q4",
+  "en": "Two. The day the check clears, move the tax money somewhere you can't see it. It was never yours. It was just visiting.",
+  "vi": "Hai. Ngày séc về tài khoản, chuyển tiền thuế sang chỗ bạn không nhìn thấy. Nó chưa bao giờ là của bạn. Nó chỉ ghé chơi.",
+  "facts": []
+ },
+ {
+  "id": "q5",
+  "en": "Three. Pay yourself a wage. If the year is worth $39,500, live like a man who makes $760 a week. Because right now, that's who you are.",
+  "vi": "Ba. Tự trả lương cho mình. Nếu cả năm đáng 39.500 đô, hãy sống như người kiếm 760 đô một tuần. Vì lúc này, bạn chính là người đó.",
+  "facts": [
+   "week"
+  ]
+ },
+ {
+  "id": "q6",
+  "en": "It isn't glamorous. But glamorous is how the jewelry store ends up in line with everybody else.",
+  "vi": "Chẳng hào nhoáng gì. Nhưng hào nhoáng chính là cách tiệm trang sức chen được vào hàng cùng mọi người.",
+  "facts": []
+ },
+ {
+  "id": "q7",
+  "en": "And yes, this is a cartoon, not tax advice.",
+  "vi": "Và vâng, đây là phim hoạt hình, không phải tư vấn thuế.",
+  "facts": [],
+  "pause": 0.6
+ },
+ {
+  "id": "p6",
+  "en": "So the next time a headline says a fighter made $100,000, ask the only question that matters.",
+  "vi": "Nên lần tới tít báo nói một võ sĩ kiếm được 100.000 đô, hãy hỏi câu duy nhất quan trọng.",
+  "facts": [
+   "purse"
+  ]
+ },
+ {
+  "id": "p7",
+  "en": "How much of it did he meet?",
+  "vi": "Anh ấy được gặp bao nhiêu trong số đó?",
+  "facts": [],
+  "pause": 1.0
+ },
+ {
+  "id": "e1",
+  "en": "If you were his manager, what would you cut first? Tell me in the comments.",
+  "vi": "Nếu bạn là quản lý của anh, bạn sẽ cắt khoản nào trước? Kể mình nghe ở phần bình luận.",
+  "facts": []
+ },
+ {
+  "id": "e2",
+  "en": "Next time: the new law I just mentioned, who wins, and who should be nervous.",
+  "vi": "Lần tới: luật mới mình vừa nhắc, ai được lợi, và ai nên lo.",
+  "facts": [],
+  "pause": 0.8
+ }
+]
