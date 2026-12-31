@@ -39,7 +39,7 @@ def hat_state(f):
 
 
 def obj(c, n, f, C, M=np.eye(3), k=None, im=None):
-    a, x, y = N[f'{n}{(f // 4) % 3 if k is None else k}']; blit(c, a if im is None else im, M @ mv(x, y) @ rs(0, 1 / nen.K), C)
+    a, x, y = N[f'{n}{int(f // 4) % 3 if k is None else k}']; blit(c, a if im is None else im, M @ mv(x, y) @ rs(0, 1 / nen.K), C)
 def eyes(im, x0, y0, pts, r, gx, gy=0, lid=0, col=INK):                        # mắt cho đám đông đứng xem
     for x, y in pts:
         p = np.array([(x - x0) * 2, (y - y0) * 2]); R = r * 2; t = lambda q: tuple(np.int32(np.array(q) * 16)); cv2.circle(im, t(p), int(R * 16), (255, 255, 255, 255), -1, cv2.LINE_AA, 4); cv2.circle(im, t(p + [gx * R * .42, gy * R * .4]), int(R * .52 * 16), (*INK, 255), -1, cv2.LINE_AA, 4)
@@ -84,7 +84,7 @@ def shadow(c, x, C, y=1720, w=150):
 
 def draw_hat(c, f, C):
     if not -470 < hat_x(f) < 1550: return
-    h = L['hat'].copy(); rig.hat_face(h, seed=(f // 4) % 3, **hat_state(f)); shadow(c, hat_x(f), C, 1742); blit(c, h, HAT_M(f), C)
+    h = L['hat'].copy(); rig.hat_face(h, seed=int(f // 4) % 3, **hat_state(f)); shadow(c, hat_x(f), C, 1742); blit(c, h, HAT_M(f), C)
 
 
 def head_M(f, s):

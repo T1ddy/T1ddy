@@ -19,7 +19,7 @@ def load():
 
 # ================= nhân vật
 def cat(c, f, C, x=540, gx=0., gy=0., lid=0., sad=0., big=1., mouth=0., sl=0., sig=0., hop=0., shake=0., arm=0., drool=0, sweat=0, bowl=0, eyes=0, shade=1):
-    k = (f // 4) % 3; B = mv(x + shake, 1716 - hop) @ rs(0, .53) @ mv(-639, -1814); X = lambda q: B @ q; drop = 34 * sl; st = 1 + hop / 400.
+    k = int(f // 4) % 3; B = mv(x + shake, 1716 - hop) @ rs(0, .53) @ mv(-639, -1814); X = lambda q: B @ q; drop = 34 * sl; st = 1 + hop / 400.
     Hm = about(640, 940, 3.4 * gx + 5 * sl + 1.2 * np.sin(f / 13.), 1 / st ** .5, st, 6 * gx, 48 * sl - 12 * sig + 3 * np.sin(f / 9.) + 14 * lid * (lid > .6)); h = L[f'head{k}'][:1010].copy() if not eyes else np.zeros((1010, 1340, 4), 'uint8')
     if not eyes:
         if shade: p.shadow(c, x, C)
@@ -35,6 +35,7 @@ def cat(c, f, C, x=540, gx=0., gy=0., lid=0., sad=0., big=1., mouth=0., sl=0., s
     blit(c, h, B @ Hm, C)
     if bowl:
         t = (B @ Hm @ [650, 250, 1])[:2]; p.obj(c, 'empty', f, C, mv(*t) @ rs(172 + 3.4 * gx, 1.3) @ mv(-151, -1488)); o = np.zeros((420, 200, 4), 'uint8'); n = [(100 + 13 * np.sin(j * 1.1 + f / 9.), 10 + j * 46) for j in range(7)]; stroke(o, n, 30, INK, .8); stroke(o, n, 17, YEL, .8); blit(c, o, B @ Hm @ mv(396, 226), C)
+    return B @ Hm
 def guy(c, f, C, xf, gx=0., gy=.1, lid=0., flip=False, load=None):
     """Con đội nón ở vị trí xf(khung); load(c, đỉnh nón) vẽ đồ nó đội."""
     g = f + 3000; p.hat_x = lambda q: xf(q - 3000); p.flip = lambda q: flip; p.hat_state = lambda q: dict(gx=gx, gy=gy, lid=lid); p.draw_hat(c, g, C)
