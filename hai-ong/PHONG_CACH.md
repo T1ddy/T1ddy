@@ -24,3 +24,10 @@ Không chép nhân vật, khung cảnh, nón chong chóng hay nhạc của tác 
 
 ## Chưa biết
 Nhịp cắt cảnh, chuyển động máy, cách diễn và âm thanh: cần xem video thật mới kết luận được.
+
+## Bản "ngu" kiểu meme (ngu.py)
+Người dùng chê bản muoi.py chưa đủ ngu, chưa giống meme. Đổi sang:
+- Nét Paint răng cưa, tay run, tô lem viền.
+- Mắt lệch cỡ, nhìn hai hướng, chớp lệch nhau; miệng há, răng thưa, chảy dãi; tay chân que.
+- 10 hình/giây, cắt cảnh cái rụp, không lấy đà trước khi tát.
+- Mặt đờ từ đầu tới cuối, im lặng trước tiếng bốp.
