@@ -258,12 +258,13 @@ def part(a):
     i, lo, hi = a; cv2.setNumThreads(1); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', '-pix_fmt', 'yuv420p', f'{HERE}/tmp/{i}.mp4'], stdin=subprocess.PIPE)
     for F in range(lo, hi): p.stdin.write(frame(F).tobytes())
     p.stdin.close(); return p.wait()
-if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        fs = [int(q) for q in sys.argv[2:]]
+def main(av):
+    if av:
+        fs = [int(q) for q in av[1:]]
         with Pool(4) as p: im = p.map(frame, fs)
-        im = [cv2.resize(q, None, fx=.42, fy=.42, interpolation=cv2.INTER_AREA) for q in im]; n = 5; im += [np.zeros_like(im[0])] * (-len(im) % n); Image.fromarray(np.vstack([np.hstack(im[i:i + n]) for i in range(0, len(im), n)])).save(sys.argv[1])
+        im = [cv2.resize(q, None, fx=.42, fy=.42, interpolation=cv2.INTER_AREA) for q in im]; n = 5; im += [np.zeros_like(im[0])] * (-len(im) % n); Image.fromarray(np.vstack([np.hstack(im[i:i + n]) for i in range(0, len(im), n)])).save(av[0])
     else:
         os.makedirs(HERE + '/tmp', exist_ok=True); e = list(range(0, TOTAL, 39)) + [TOTAL]
         with Pool(4) as p: assert not any(p.map(part, [(i, a, b) for i, (a, b) in enumerate(zip(e, e[1:]))], 1))
         open(HERE + '/tmp/l.txt', 'w').write(''.join(f"file '{i}.mp4'\n" for i in range(len(e) - 1))); subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', HERE + '/tmp/l.txt', '-c', 'copy', HERE + '/tmp/cam.mp4'])
+if __name__ == '__main__': main(sys.argv[1:])
