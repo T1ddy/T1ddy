@@ -31,3 +31,12 @@ Người dùng chê bản muoi.py chưa đủ ngu, chưa giống meme. Đổi sa
 - Mắt lệch cỡ, nhìn hai hướng, chớp lệch nhau; miệng há, răng thưa, chảy dãi; tay chân que.
 - 10 hình/giây, cắt cảnh cái rụp, không lấy đà trước khi tát.
 - Mặt đờ từ đầu tới cuối, im lặng trước tiếng bốp.
+
+## skratchling (đo từ 1 bản quay màn hình, reel tiệm pizza, không có tiếng)
+- Hai góc cố định A/B: khách nhìn vào quầy, đầu bếp nhìn ra. Cắt thẳng, cảnh cách nhau khoảng 2,0–2,2 giây. Không thấy máy quay di chuyển.
+- Trong một cảnh, nền đứng im hoàn toàn (0% điểm ảnh đổi). Chỉ nhân vật cử động, hình đổi khoảng 12 lần/giây.
+- Lúc nói gần như chỉ có miệng đổi (khoảng 0,2–0,6% khung hình); người giữ nguyên dáng. Đổi dáng thì đổi nhanh.
+- Mỗi lần quay lại góc cũ, chi tiết nền bị đổi lén: tranh võ sĩ, cây ở cửa lò, khách ngồi phía sau.
+- Mặt tỉnh bơ, mắt sụp nửa, tay ống mềm kéo dài được. Nhân vật màu đậm, viền đen đều; nền nhạt ít màu, đầy chữ và tranh vẽ tay.
+- Chưa biết: âm thanh, giọng, đoạn mở đầu và đoạn kết.
+- Chỉ học cách làm. Không chép nhân vật, tiệm, câu thoại hay chữ ký của họ.
