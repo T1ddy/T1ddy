@@ -20,3 +20,16 @@ def test_captions_stay_inside(size):
     assert ' '.join(x['text'].replace('\n', ' ') for x in c) == LONG
     for x in c: l, t, r, b = x['box']; assert l >= .05 * W and r <= .95 * W and t >= .05 * H and b <= .95 * H
     assert all(abs(a['end'] - b['start']) < 1e-6 for a, b in zip(c, c[1:])) and c[-1]['end'] == 8
+
+def test_captions_do_not_spoil_the_next_sentence():
+    c = captions([{'id': 'a', 'en': 'A good accountant could shave that down. A bad one could make it a documentary.'}], [{'id': 'a', 'start': 0, 'end': 5}], (1920, 1080))
+    assert all(not ('down.' in x['text'] and 'documentary' in x['text']) for x in c) and all('\n' not in x['text'] for x in c)
+
+def test_captions_keep_numbers_whole():
+    c = captions([{'id': 'a', 'en': "That's 15.3% of $39,500. Yes."}], [{'id': 'a', 'start': 0, 'end': 5}], (1920, 1080)); assert [x['text'] for x in c] == ["That's 15.3% of $39,500.", 'Yes.']
+
+def test_loudness_hits_youtube_level(tmp_path):
+    import re
+    from stage import level
+    t = np.arange(12 * 48000) / 48000; x = np.sin(2 * np.pi * 220 * t) * .05 * (np.sin(2 * np.pi * 3 * t) > 0); x[::24000] = .8; sf.write(tmp_path / 'a.wav', x, 48000); level(tmp_path / 'a.wav', tmp_path / 'b.wav')
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(tmp_path / 'b.wav'), '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; assert abs(float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]) + 14) < .6 and float(re.findall(r'Peak:\s+(-?[\d.]+)', e)[-1]) <= -.9
