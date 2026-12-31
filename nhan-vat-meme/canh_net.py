@@ -10,7 +10,7 @@ CHU = {'A': [[(0, 1), (.48, 0), (1, 1)], [(.2, .64), (.84, .62)]], 'B': [[(0, 0)
 CHU['Q'] = CHU['O'] + [[(.6, .74), (1, 1.1)]]; CHU['Đ'] = CHU['D'] + [[(-.2, .5), (.4, .48)]]
 DAU = {'`': [(.28, -.34), (.58, -.16)], "'": [(.42, -.14), (.72, -.36)], '^': [(.2, -.1), (.48, -.3), (.78, -.1)], '_': [(.44, 1.2), (.5, 1.24)], '+': [(.9, .14), (1.16, .06), (1.1, -.14)], '~': [(.34, -.3), (.58, -.32), (.5, -.14)]}
 class Canh(Ve):
-    def __init__(s, seed, W=1080, H=1920): s.r = np.random.default_rng(seed); s.d = np.zeros((H, W), np.float32); s.m = np.zeros((H, W), 'uint8')
+    def __init__(s, seed, W=1080, H=1920): s.r = np.random.default_rng(seed); s.d = np.zeros((H, W), np.float32); s.m = np.zeros((H, W), 'uint8'); s.c = np.full((H, W, 3), 255, np.float32); s.van = cv2.GaussianBlur(np.random.default_rng(1).normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.2, sigmaY=22)
     def l(s, p, w=3.2, k=1., j=1.6, soft=True, vot=0.):
         q = s.pts(p, j, soft); n = len(q); t = np.linspace(0, 1, n); u = np.arange(0, n + 9, 9); ww = w * np.interp(np.arange(n), u, s.r.uniform(.72, 1.2, len(u))) * (1 - vot + vot * np.minimum(1, 3.2 * np.minimum(t + .06, 1 - t)))
         a = np.maximum(q.min(0) - 12, 0).astype(int); b = np.minimum(q.max(0) + 12, s.d.shape[::-1]).astype(int)
@@ -19,8 +19,10 @@ class Canh(Ve):
         for c, e, v in zip(g, g[1:], ww): cv2.line(L, tuple(map(int, c)), tuple(map(int, e)), 255, max(1, int(round(v))), cv2.LINE_AA, 4)
         R = s.d[a[1]:b[1], a[0]:b[0]]; np.maximum(R, L / 255. * k, out=R)
     def den(s, p, k=1., j=1.5): L = np.zeros(s.d.shape, 'uint8'); cv2.fillPoly(L, [np.round(s.pts(list(p) + [p[0]], j)).astype(np.int32)], 255, cv2.LINE_AA); s.d = np.maximum(s.d, L / 255. * k)
-    def h(s, p, w=3.4, j=1.8, soft=False):                       # hình kín, che phía sau
-        q = [np.round(cat(list(p) + [p[0]]) if soft else np.array(p)).astype(np.int32)]; cv2.fillPoly(s.d, q, 0., cv2.LINE_AA); cv2.fillPoly(s.m, q, 255)
+    def to(s, p, mau, soft=False, lech=(7, 6)):                  # tô màu lệch nét một chút, có vân sáp
+        L = np.zeros(s.d.shape, 'uint8'); cv2.fillPoly(L, [np.round(s.pts(list(p) + [p[0]], 2., soft) + lech).astype(np.int32)], 255, cv2.LINE_AA); s.m = np.maximum(s.m, L); a = (L / 255.)[..., None]; s.c = s.c * (1 - a) + a * np.clip(np.array(mau, np.float32) + 34 * s.van[..., None], 0, 255)
+    def h(s, p, w=3.4, j=1.8, soft=False, mau=None):             # hình kín, che phía sau
+        q = [np.round(cat(list(p) + [p[0]]) if soft else np.array(p)).astype(np.int32)]; cv2.fillPoly(s.d, q, 0., cv2.LINE_AA); cv2.fillPoly(s.m, q, 255); cv2.fillPoly(s.c, q, (255, 255, 255)); mau and s.to(p, mau, soft)
         if soft: s.v(list(p) + [p[0]], w, j)
         else:                                                    # từng cạnh một, lố góc như vẽ vội
             for a, b in zip(p, list(p[1:]) + [p[0]]): a, b = np.array(a, float), np.array(b, float); e = (b - a) / (np.hypot(*(b - a)) + 1e-6); c = (a + b) / 2 + s.r.normal(0, 1 + np.hypot(*(b - a)) * .006, 2); s.v([a - e * s.r.uniform(0, 7), c, b + e * s.r.uniform(0, 9)], w, j)
@@ -45,4 +47,4 @@ class Canh(Ve):
                 s.l(R(p), w, 1., z * .012, m); m = False
             for d in c[1:]: s.l(R([(a, b - (.24 if d in "`'~" and '^' in c else 0)) for a, b in DAU[d]]), w, 1., z * .01, d == '+' or d == '~')
             X += q + z * .16
-    def rgba(s): d = np.clip((s.d - .5) * 2.2 + .5, 0, 1); a = np.maximum(d, s.m / 255.); c = 255 * (1 - d) + 12 * d; return np.dstack([c, c, c, a * 255]).clip(0, 255).astype('uint8')
+    def rgba(s): d = np.clip((s.d - .5) * 2.2 + .5, 0, 1); a = np.maximum(d, s.m / 255.); return np.dstack([s.c * (1 - d)[..., None] + 12 * d[..., None], a * 255]).clip(0, 255).astype('uint8')
