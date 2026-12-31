@@ -70,7 +70,7 @@ def lop(ten, *a): return anh({'cho': C.ve, 'meo': M.ve, 'coc': coc, 'heo': heo}[
 def quay(ten): s = Canh(5); {'a': quay_a, 'b': quay_b}[ten](s); return Image.fromarray(s.rgba())
 def giay(ve, seed): s = Canh(seed); s.m[:] = 255; ve(s); return Image.fromarray(s.rgba()[..., :3])
 @functools.lru_cache(None)
-def nen_a(): im = giay(pho, 3); dan(im, lop('heo'), 925, 990, 400); return im
+def nen_a(): im = giay(pho, 3); dan(im, lop('heo'), 935, 1020, 390); return im
 @functools.lru_cache(None)
 def nen_b(): return giay(tuong, 4)
 @functools.lru_cache(None)
@@ -79,7 +79,7 @@ def thoai(t, x, y, z, w, duoi):                                  # bong bóng th
     s.h([(a, c + 20), (a + 50, c), (m, c - 10), (b - 50, c + 2), (b, c + 24), (b + 8, (c + d) / 2), (b - 8, d - 14), (b - 60, d), (duoi[0] + 34, d + 4), tuple(D), (duoi[0] - 14, d + 6), (a + 50, d), (a + 4, d - 16), (a - 8, (c + d) / 2)], 4); s.chu(t, x, y, z, w); return Image.fromarray(s.rgba())
 @functools.lru_cache(None)
 def canh(k, mieng, nham, nhun):
-    im = (nen_a if k == 'a' else nen_b)().copy(); dan(im, lop('meo' if k == 'a' else 'coc', mieng, nham), *((500, 560 + nhun, 1190) if k == 'a' else (540, 700 + nhun, 830)))
+    im = (nen_a if k == 'a' else nen_b)().copy(); dan(im, lop('meo' if k == 'a' else 'coc', mieng, nham), *((462, 560 + nhun, 1190) if k == 'a' else (540, 700 + nhun, 830)))
     q = quay(k); im.paste(q, (0, 0), q); t = thoai("CHO LY TRA` ĐA'.", 470, 420, 62, 6.5, (640, 566)) if k == 'a' else None; t and im.paste(t, (0, 0), t); return im
 def frame(F):                                                    # đổi hình mỗi 3 khung (10 hình/giây)
     f = F // 3
