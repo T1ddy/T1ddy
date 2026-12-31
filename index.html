@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bảng vẽ nhỏ</title>
+<meta name="claude:search" content="Bảng vẽ nhỏ is a simple drawing app in Vietnamese, like a small Paint. Draw on a white sheet with a pen, highlighter, eraser, shapes, arrows, text and paint bucket, open or paste a picture to draw on, undo, and save as PNG. White tool trays on an ink-purple desk with a yellow highlight.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&display=swap">
+<style>
+:root{--desk:#3d2c8d;--tray:#fff;--ink:#1f1740;--soft:#ece8fa;--mark:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--desk);color:var(--ink);font:500 16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;
+  display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr);grid-template-areas:"top top" "tools stage" "tools paint";
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;height:44px;min-width:44px;padding:0 10px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;touch-action:manipulation}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #7b5cff;outline-offset:2px}
+@media(hover:hover){button:hover:not(:disabled){background:var(--soft)}}
+button:disabled{opacity:.35;cursor:default}
+
+header{grid-area:top;display:flex;align-items:center;gap:4px;padding:8px 16px;color:#fff}
+h1{font-size:20px;font-weight:700;line-height:1.1;margin:0 auto 0 0;white-space:nowrap}
+@media(hover:hover){header button:hover:not(:disabled){background:#5642ad}}
+header #save,header #save:hover{background:var(--mark);color:var(--ink);font-weight:700;padding:0 16px;margin-left:6px}
+
+#tools{grid-area:tools;align-self:center;max-height:100%;overflow:auto;margin-left:16px;padding:6px;background:var(--tray);border-radius:16px;display:flex;flex-direction:column;gap:2px;scrollbar-width:none}
+#tools button[aria-pressed=true]{background:var(--mark)}
+
+#stage{grid-area:stage;position:relative;margin:4px 16px 12px;display:grid;place-items:center;overflow:hidden}
+#paper{position:relative;background:#fff;box-shadow:0 6px 0 #2a1d68}
+#paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#over{cursor:crosshair}
+#paper.ring #over{cursor:none}
+#ring{position:absolute;border:1.5px solid #000;box-shadow:0 0 0 1.5px #fff;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+#text{position:absolute;margin:0;padding:0;border:0;outline:2px dashed #7b5cff;outline-offset:3px;background:none;border-radius:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:500;line-height:1.3;-webkit-user-select:text;user-select:text}
+
+#paint{grid-area:paint;margin:0 16px 14px;padding:8px 12px;background:var(--tray);border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+#colors{display:flex;flex-wrap:wrap}
+#colors button{padding:0;min-width:36px;width:36px;height:44px;background:none}
+#colors i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px #1f174033}
+#colors button[aria-pressed=true] i{box-shadow:inset 0 0 0 1.5px #1f174033,0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.lab{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;white-space:nowrap;border-radius:10px;cursor:pointer}
+#color{width:40px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+#sizes{flex:1 1 170px;max-width:340px}
+#size{flex:1;height:44px;accent-color:var(--desk);touch-action:none}
+#num{width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+#solid{width:20px;height:20px;accent-color:var(--desk)}
+
+dialog{border:0;border-radius:18px;padding:22px;color:var(--ink);background:#fff;width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:#1f1740b3}
+h2{font-size:20px;line-height:1.2;margin:0 0 4px}dialog p{margin:0 0 16px;font-size:15px}
+#sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#sheets button{height:112px;flex-direction:column;background:var(--soft)}
+#sheets i{display:block;background:#fff;border:2px solid var(--ink)}
+#cancel{width:100%}
+#note{position:fixed;left:50%;top:68px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;max-width:calc(100vw - 32px);width:max-content;z-index:5;pointer-events:none}
+
+@media(max-width:860px){header button span{display:none}header #save span{display:inline}}
+@media(max-width:1130px){#colors{flex:1 1 100%;display:grid;grid-template-columns:repeat(16,minmax(0,1fr))}#colors button{min-width:0;width:100%}}
+@media(max-width:800px){#colors{grid-template-columns:repeat(8,minmax(0,1fr))}#colors button{height:40px}}
+@media(max-width:600px){
+  body{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"top" "stage" "tools" "paint"}
+  header{padding:6px 8px 6px 16px;gap:0}h1{font-size:17px}
+  header button{padding:0}header #save{padding:0 12px;margin-left:4px}
+  #stage{margin:4px 16px 10px}
+  #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 16px 8px;gap:2px}
+  #paint{margin-bottom:12px;padding:6px 10px;gap:0 12px}
+  #sizes{flex-basis:110px}.long{display:none}#num{width:1.4em}
+}
+@media(max-width:430px){h1{position:absolute;opacity:0;pointer-events:none}header{padding-left:8px}header #new{margin-left:auto}}
+@media(max-height:560px) and (min-width:601px){#tools{align-self:start;flex-wrap:nowrap}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bảng vẽ nhỏ</h1>
+  <button id="undo" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác" disabled><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -2)"/></svg></button>
+  <button id="redo" title="Làm lại (Ctrl+Y)" aria-label="Làm lại" disabled><svg viewBox="0 0 24 24"><path d="m15 3 5 5-5 5M20 8H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button id="new" title="Trang mới" aria-label="Trang mới"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6"/></svg><span>Trang mới</span></button>
+  <button id="open" title="Mở ảnh" aria-label="Mở ảnh"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5"/><circle cx="15.5" cy="9" r="1"/></svg><span>Mở ảnh</span></button>
+  <button id="copy" title="Sao chép ảnh" aria-label="Sao chép ảnh"><svg viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H4V3h11v2"/></svg><span>Sao chép</span></button>
+  <button id="save" title="Lưu ảnh PNG (Ctrl+S)"><span>Lưu ảnh</span></button>
+  <input id="file" type="file" accept="image/*" hidden>
+</header>
+
+<nav id="tools" aria-label="Công cụ"></nav>
+
+<main id="stage">
+  <div id="paper">
+    <canvas id="main"></canvas>
+    <canvas id="over" aria-label="Trang giấy để vẽ"></canvas>
+    <div id="ring" hidden></div>
+    <input id="text" aria-label="Chữ trên tranh" autocomplete="off" hidden>
+  </div>
+</main>
+
+<section id="paint" aria-label="Màu và nét">
+  <div id="colors"></div>
+  <label class="lab"><span class="long">Màu khác</span> <input id="color" type="color" aria-label="Màu khác" title="Màu khác" value="#1f1740"></label>
+  <label class="lab" id="sizes">Cỡ nét <input id="size" type="range" min="1" max="60" value="6"><span id="num">6</span></label>
+  <label class="lab" id="solidlab"><input id="solid" type="checkbox"> <span>Tô kín<span class="long"> hình</span></span></label>
+</section>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">Trang mới</h2>
+  <p>Chọn khổ giấy. Tranh hiện tại sẽ được thay, nhưng vẫn hoàn tác lại được.</p>
+  <div id="sheets">
+    <button data-w="1600" data-h="1200"><i style="width:56px;height:42px"></i>Ngang</button>
+    <button data-w="1200" data-h="1600"><i style="width:42px;height:56px"></i>Dọc</button>
+    <button data-w="1400" data-h="1400"><i style="width:48px;height:48px"></i>Vuông</button>
+  </div>
+  <button id="cancel">Để sau</button>
+</dialog>
+<div id="note" role="status" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const main = $('main'), over = $('over'), paper = $('paper'), ring = $('ring'), text = $('text');
+const M = main.getContext('2d', {willReadFrequently: true}), O = over.getContext('2d');
+
+// ---------- Công cụ và màu ----------
+const TOOLS = [ // [mã, tên, phím tắt, hình]
+  ['pen', 'Bút', 'B', '<path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/>'],
+  ['mark', 'Bút dạ quang', 'H', '<path d="m9 14 8-10 4 3-8 10-4 1zM9 14l-3 4 3 0M3 21h12"/>'],
+  ['erase', 'Tẩy', 'E', '<path d="M8 20 3 15 14 4l7 7-9 9zM8 10l7 7M8 20h12"/>'],
+  ['fill', 'Đổ màu', 'F', '<path d="m11 4 8 8-7 7-8-8zM4.500 11h14M8 7 5 4M21 16c1 2 1 4-.5 4S19 18 21 16"/>'],
+  ['line', 'Đường thẳng', 'L', '<path d="M4 20 20 4"/>'],
+  ['arrow', 'Mũi tên', 'A', '<path d="M4 20 20 4M10 4h10v10"/>'],
+  ['rect', 'Hình chữ nhật', 'R', '<path d="M3 6h18v12H3z"/>'],
+  ['oval', 'Hình tròn, elip', 'O', '<ellipse cx="12" cy="12" rx="9" ry="7"/>'],
+  ['text', 'Viết chữ', 'T', '<path d="M5 7V4h14v3M12 4v16M9 20h6"/>'],
+  ['pick', 'Hút màu từ tranh', 'I', '<path d="m4 20 1-4 8-8 3 3-8 8zM12 6l6 6M15 7l3-3 2 2-3 3"/>'],
+];
+const COLORS = [['#1f1740','Mực tím than'],['#7a7689','Xám'],['#ffffff','Trắng'],['#7a4a2b','Nâu'],['#e02d3c','Đỏ'],['#ff7a1a','Cam'],['#ffd23f','Vàng'],['#9ad13c','Xanh lá mạ'],
+  ['#1c9a55','Xanh lá'],['#18b6c4','Xanh ngọc'],['#3aa0ff','Xanh da trời'],['#1f4fd8','Xanh dương'],['#7b3ff2','Tím'],['#f062a8','Hồng'],['#ffc9a8','Da'],['#000000','Đen']];
+const SHAPES = ['line', 'arrow', 'rect', 'oval'];
+const st = {tool: 'pen', color: '#1f1740', size: 6, solid: false};
+let lastTool = 'pen';
+try { Object.assign(st, JSON.parse(localStorage.getItem('bangve') || '{}')); } catch {}
+if (!TOOLS.some(t => t[0] === st.tool) || st.tool === 'pick') st.tool = 'pen';
+
+$('tools').innerHTML = TOOLS.map(([id, name, key, d]) =>
+  `<button data-t="${id}" title="${name} (${key})" aria-label="${name}"><svg viewBox="0 0 24 24">${d}</svg></button>`).join('');
+$('colors').innerHTML = COLORS.map(([c, n]) => `<button data-c="${c}" title="${n}" aria-label="${n}"><i style="--c:${c}"></i></button>`).join('');
+
+function sync() {
+  for (const b of $('tools').children) b.setAttribute('aria-pressed', b.dataset.t === st.tool);
+  for (const b of $('colors').children) b.setAttribute('aria-pressed', b.dataset.c === st.color);
+  $('color').value = st.color; $('size').value = st.size; $('num').textContent = st.size;
+  $('solid').checked = st.solid;
+  $('solidlab').style.opacity = st.tool === 'rect' || st.tool === 'oval' ? 1 : .5;
+  paper.classList.toggle('ring', ['pen', 'mark', 'erase'].includes(st.tool));
+  if (!paper.classList.contains('ring')) ring.hidden = true;
+  over.style.opacity = st.tool === 'mark' ? .4 : 1;
+  over.style.mixBlendMode = st.tool === 'mark' ? 'multiply' : '';
+  if (!text.hidden) styleText();
+  try { localStorage.setItem('bangve', JSON.stringify(st)); } catch {}
+}
+function setTool(t) {
+  if (stroke) return;
+  endText();
+  if (t === 'pick' && st.tool !== 'pick') lastTool = st.tool;
+  st.tool = t; sync();
+}
+function setColor(c) {
+  st.color = c;
+  if (st.tool === 'erase') st.tool = 'pen';
+  sync();
+}
+function setSize(n) { st.size = Math.min(60, Math.max(1, n)); sync(); }
+
+let noteTimer;
+function note(s) { const n = $('note'); n.textContent = s; n.hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(() => n.hidden = true, 3500); }
+
+// ---------- Giấy ----------
+function setPaper(w, h) {
+  for (const c of [main, over]) { c.width = w; c.height = h; }
+  M.fillStyle = '#fff'; M.fillRect(0, 0, w, h);
+  fit();
+}
+function fit() {
+  const s = $('stage'), k = Math.min(s.clientWidth / main.width, (s.clientHeight - 6) / main.height);
+  paper.style.width = main.width * k + 'px'; paper.style.height = main.height * k + 'px';
+  if (!text.hidden) styleText();
+}
+const scale = () => over.getBoundingClientRect().width / main.width;
+
+// ---------- Hoàn tác: chỉ giữ phần giấy bị thay đổi ----------
+const LIMIT = 160e6;
+let past = [], future = [];
+const cost = r => r.b.data.length + r.a.data.length;
+const grab = (x, y, w, h) => ({x, y, W: main.width, H: main.height, img: M.getImageData(x, y, w, h)});
+function edit(box, fn) {
+  const x = Math.max(0, Math.floor(box[0])), y = Math.max(0, Math.floor(box[1]));
+  const w = Math.min(main.width, Math.ceil(box[2])) - x, h = Math.min(main.height, Math.ceil(box[3])) - y;
+  if (w <= 0 || h <= 0) return;
+  const p = grab(x, y, w, h);
+  fn();
+  const same = p.W === main.width && p.H === main.height;
+  const q = same ? grab(x, y, w, h) : grab(0, 0, main.width, main.height);
+  past.push({b: p.img, a: q.img, p, q}); future = [];
+  let sum = past.reduce((s, r) => s + cost(r), 0);
+  while (past.length > 1 && sum > LIMIT) sum -= cost(past.shift());
+  changed();
+}
+const whole = () => [0, 0, main.width, main.height];
+function restore(s) {
+  if (s.W !== main.width || s.H !== main.height) setPaper(s.W, s.H);
+  M.putImageData(s.img, s.x, s.y);
+  changed();
+}
+function undo() { if (stroke) return; if (!text.hidden) { text.value = ''; endText(); return; } const r = past.pop(); if (r) { future.push(r); restore(r.p); } }
+function redo() { if (stroke) return; endText(); const r = future.pop(); if (r) { past.push(r); restore(r.q); } }
+
+// ---------- Tự lưu trong trình duyệt ----------
+const store = (mode, fn) => new Promise((ok, no) => {
+  const q = indexedDB.open('bangve', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('s');
+  q.onerror = () => no(q.error);
+  q.onsuccess = () => {
+    const db = q.result, r = fn(db.transaction('s', mode).objectStore('s'));
+    r.onsuccess = () => { ok(r.result); db.close(); };
+    r.onerror = () => { no(r.error); db.close(); };
+  };
+});
+const png = () => new Promise((ok, no) => main.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'));
+let saveTimer, dirty = false;
+function changed() {
+  $('undo').disabled = !past.length; $('redo').disabled = !future.length;
+  dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(keep, 600);
+}
+async function keep() {
+  if (!dirty) return;
+  dirty = false;
+  try { const b = await png(); await store('readwrite', s => s.put(b, 'tranh')); } catch {}
+}
+addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
+
+// ---------- Vẽ ----------
+let stroke = null;
+const at = e => { const r = over.getBoundingClientRect(); return {x: (e.clientX - r.left) * main.width / r.width, y: (e.clientY - r.top) * main.height / r.height, p: e.pointerType === 'pen' ? e.pressure : .5}; };
+const width = () => st.tool === 'mark' ? st.size * 3 : st.tool === 'erase' ? st.size * 2.5 : st.size;
+const grow = (b, x, y, r) => { b[0] = Math.min(b[0], x - r); b[1] = Math.min(b[1], y - r); b[2] = Math.max(b[2], x + r); b[3] = Math.max(b[3], y + r); };
+const empty = () => [Infinity, Infinity, -Infinity, -Infinity];
+
+function freehand(p) {
+  const s = stroke, w = st.tool === 'pen' ? width() * (.4 + p.p * 1.2) : width();
+  const mid = {x: (s.last.x + p.x) / 2, y: (s.last.y + p.y) / 2};
+  O.lineWidth = w; O.beginPath(); O.moveTo(s.mid.x, s.mid.y);
+  O.quadraticCurveTo(s.last.x, s.last.y, mid.x, mid.y); O.stroke();
+  for (const q of [s.mid, s.last, mid]) grow(s.box, q.x, q.y, w / 2 + 2);
+  s.last = p; s.mid = mid;
+}
+function shape(p, square) {
+  const a = stroke.start, w = st.size; let {x, y} = p;
+  if (square) {
+    const dx = x - a.x, dy = y - a.y;
+    if (st.tool === 'line' || st.tool === 'arrow') {
+      const g = Math.round(Math.atan2(dy, dx) / (Math.PI / 12)) * Math.PI / 12, d = Math.hypot(dx, dy);
+      x = a.x + Math.cos(g) * d; y = a.y + Math.sin(g) * d;
+    } else { const d = Math.max(Math.abs(dx), Math.abs(dy)); x = a.x + (dx < 0 ? -d : d); y = a.y + (dy < 0 ? -d : d); }
+  }
+  O.clearRect(0, 0, over.width, over.height);
+  O.lineWidth = w; O.beginPath();
+  const head = Math.max(16, w * 3.5);
+  if (st.tool === 'rect') O.rect(Math.min(a.x, x), Math.min(a.y, y), Math.abs(x - a.x), Math.abs(y - a.y));
+  else if (st.tool === 'oval') O.ellipse((a.x + x) / 2, (a.y + y) / 2, Math.abs(x - a.x) / 2, Math.abs(y - a.y) / 2, 0, 0, 7);
+  else {
+    O.moveTo(a.x, a.y); O.lineTo(x, y);
+    if (st.tool === 'arrow') {
+      const g = Math.atan2(y - a.y, x - a.x);
+      O.moveTo(x - head * Math.cos(g - .5), y - head * Math.sin(g - .5)); O.lineTo(x, y);
+      O.lineTo(x - head * Math.cos(g + .5), y - head * Math.sin(g + .5));
+    }
+  }
+  if (st.solid && (st.tool === 'rect' || st.tool === 'oval')) O.fill();
+  O.stroke();
+  stroke.box = empty();
+  for (const q of [a, {x, y}]) grow(stroke.box, q.x, q.y, w + (st.tool === 'arrow' ? head : 0) + 2);
+}
+function pick(p) {
+  const x = Math.min(main.width - 1, Math.max(0, p.x | 0)), y = Math.min(main.height - 1, Math.max(0, p.y | 0));
+  const d = M.getImageData(x, y, 1, 1).data;
+  st.color = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+  sync();
+}
+function bucket(p) {
+  const w = main.width, h = main.height, x0 = p.x | 0, y0 = p.y | 0;
+  if (x0 < 0 || y0 < 0 || x0 >= w || y0 >= h) return;
+  const img = M.getImageData(0, 0, w, h), d = img.data, k = (y0 * w + x0) * 4, r = d[k], g = d[k + 1], b = d[k + 2];
+  const n = parseInt(st.color.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255];
+  if (r === c[0] && g === c[1] && b === c[2]) return;
+  const seen = new Uint8Array(w * h), box = empty();
+  const ok = i => !seen[i] && Math.abs(d[i * 4] - r) + Math.abs(d[i * 4 + 1] - g) + Math.abs(d[i * 4 + 2] - b) < 90;
+  const todo = [y0 * w + x0];
+  while (todo.length) {
+    const i = todo.pop(); if (!ok(i)) continue;
+    const y = i / w | 0, row = y * w; let l = i, e = i;
+    while (l > row && ok(l - 1)) l--;
+    while (e < row + w - 1 && ok(e + 1)) e++;
+    let up = false, dn = false;
+    for (let j = l; j <= e; j++) {
+      seen[j] = 1;
+      if (y > 0) { const o = ok(j - w); if (o && !up) todo.push(j - w); up = o; }
+      if (y < h - 1) { const o = ok(j + w); if (o && !dn) todo.push(j + w); dn = o; }
+    }
+    grow(box, l - row, y, 2); grow(box, e - row, y, 3);
+  }
+  // Lấn ra 1 điểm ảnh để không hở viền trắng sát nét vẽ
+  const put = i => { d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; };
+  for (let i = 0; i < seen.length; i++) if (seen[i]) {
+    const x = i % w; put(i);
+    if (x > 0 && !seen[i - 1]) put(i - 1);
+    if (x < w - 1 && !seen[i + 1]) put(i + 1);
+    if (i >= w && !seen[i - w]) put(i - w);
+    if (i < w * (h - 1) && !seen[i + w]) put(i + w);
+  }
+  edit(box, () => M.putImageData(img, 0, 0));
+}
+
+over.addEventListener('pointerdown', e => {
+  if (stroke || e.button) return;
+  e.preventDefault();
+  const p = at(e), wasTyping = !text.hidden;
+  endText();
+  if (st.tool === 'fill') return bucket(p);
+  over.setPointerCapture(e.pointerId);
+  stroke = {id: e.pointerId, start: p, last: p, mid: p, box: empty(), wasTyping};
+  if (st.tool === 'pick') return pick(p);
+  if (st.tool === 'text') return;
+  O.lineCap = O.lineJoin = 'round';
+  O.strokeStyle = O.fillStyle = st.tool === 'erase' ? '#fff' : st.color;
+  if (!SHAPES.includes(st.tool)) freehand(p);
+});
+over.addEventListener('pointermove', e => {
+  moveRing(e);
+  if (!stroke || e.pointerId !== stroke.id) return;
+  if (st.tool === 'pick') return pick(at(e));
+  if (st.tool === 'text') return;
+  if (SHAPES.includes(st.tool)) return shape(at(e), e.shiftKey);
+  const list = e.getCoalescedEvents?.() || [];
+  for (const c of list.length ? list : [e]) freehand(at(c));
+});
+over.addEventListener('pointerup', e => {
+  if (!stroke || e.pointerId !== stroke.id) return;
+  const s = stroke;
+  if (st.tool === 'pick') { stroke = null; st.tool = lastTool; return sync(); }
+  if (st.tool === 'text') { stroke = null; if (!s.wasTyping) startText(s.start); return; }
+  if (!SHAPES.includes(st.tool)) freehand(s.last);
+  if (s.box[0] < Infinity) edit(s.box, () => {
+    M.save();
+    if (st.tool === 'mark') { M.globalAlpha = .4; M.globalCompositeOperation = 'multiply'; }
+    M.drawImage(over, 0, 0); M.restore();
+  });
+  drop();
+});
+function drop() { stroke = null; O.clearRect(0, 0, over.width, over.height); }
+over.addEventListener('pointercancel', e => { if (stroke?.id === e.pointerId) drop(); });
+over.addEventListener('pointerleave', () => ring.hidden = true);
+function moveRing(e) {
+  if (e.pointerType === 'touch' || !paper.classList.contains('ring')) return ring.hidden = true;
+  const r = over.getBoundingClientRect(), d = Math.max(4, width() * scale());
+  ring.hidden = false;
+  Object.assign(ring.style, {left: e.clientX - r.left + 'px', top: e.clientY - r.top + 'px', width: d + 'px', height: d + 'px'});
+}
+
+// ---------- Chữ ----------
+let spot = null;
+const fontSize = () => 24 + st.size * 4;
+const FONT = '"Be Vietnam Pro",system-ui,sans-serif';
+function styleText() {
+  const k = scale();
+  Object.assign(text.style, {left: spot.x * k + 'px', top: (spot.y - fontSize() * .65) * k + 'px', width: Math.max(40, (main.width - spot.x) * k) + 'px',
+    height: fontSize() * 1.3 * k + 'px', fontSize: fontSize() * k + 'px', color: st.color});
+}
+function startText(p) { spot = p; text.value = ''; text.hidden = false; styleText(); text.focus({preventScroll: true}); }
+function endText() {
+  if (text.hidden) return;
+  const s = text.value; text.hidden = true;
+  if (!s.trim()) return;
+  const f = fontSize();
+  M.font = `500 ${f}px ${FONT}`;
+  edit([spot.x - f, spot.y - f, spot.x + M.measureText(s).width + f, spot.y + f], () => {
+    M.font = `500 ${f}px ${FONT}`; M.fillStyle = st.color; M.textBaseline = 'middle'; M.fillText(s, spot.x, spot.y);
+  });
+}
+text.addEventListener('keydown', e => {
+  e.stopPropagation();
+  if (e.isComposing) return;
+  if (e.key === 'Enter') endText();
+  if (e.key === 'Escape') { text.value = ''; endText(); }
+});
+
+// ---------- Ảnh vào, ảnh ra ----------
+async function place(file) {
+  if (stroke) return;
+  endText();
+  const url = URL.createObjectURL(file), im = new Image();
+  im.src = url;
+  try { await im.decode(); } catch { URL.revokeObjectURL(url); return note('Không mở được tệp này. Hãy thử ảnh PNG hoặc JPG.'); }
+  const w = im.naturalWidth || 800, h = im.naturalHeight || 600, k = Math.min(main.width / w, main.height / h);
+  edit(whole(), () => M.drawImage(im, (main.width - w * k) / 2, (main.height - h * k) / 2, w * k, h * k));
+  URL.revokeObjectURL(url);
+}
+let files = null;
+const hosted = !!window.claude?.use;
+if (hosted) window.claude.use('downloads').then(d => files = d).catch(() => {});
+async function save() {
+  endText();
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  const filename = `tranh-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.png`;
+  const data = await png();
+  if (files) { try { await files.save({filename, data}); } catch { note('Ảnh chưa được lưu.'); } return; }
+  if (hosted) return note('Chưa tải ảnh xuống được ở đây. Hãy bấm Sao chép rồi dán vào nơi khác.');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+async function copy() {
+  endText();
+  try { await navigator.clipboard.write([new ClipboardItem({'image/png': png()})]); note('Đã sao chép ảnh.'); }
+  catch { note('Trình duyệt không cho sao chép ảnh. Hãy dùng nút Lưu ảnh.'); }
+}
+
+// ---------- Nút và phím ----------
+$('tools').onclick = e => { const b = e.target.closest('button'); if (b) setTool(b.dataset.t); };
+$('colors').onclick = e => { const b = e.target.closest('button'); if (b) setColor(b.dataset.c); };
+$('color').oninput = e => setColor(e.target.value);
+$('size').oninput = e => setSize(+e.target.value);
+$('solid').onchange = e => { st.solid = e.target.checked; sync(); };
+$('undo').onclick = undo; $('redo').onclick = redo; $('save').onclick = save; $('copy').onclick = copy;
+$('open').onclick = () => $('file').click();
+$('file').onchange = e => { const f = e.target.files[0]; if (f) place(f); e.target.value = ''; };
+$('new').onclick = () => { endText(); $('dlg').showModal(); };
+$('cancel').onclick = () => $('dlg').close();
+$('sheets').onclick = e => { const b = e.target.closest('button'); if (!b) return; edit(whole(), () => setPaper(+b.dataset.w, +b.dataset.h)); $('dlg').close(); };
+
+addEventListener('keydown', e => {
+  if ($('dlg').open) return;
+  const k = e.key.toLowerCase();
+  if (e.ctrlKey || e.metaKey) {
+    if (k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    else if (k === 'y') { e.preventDefault(); redo(); }
+    else if (k === 's') { e.preventDefault(); save(); }
+    return;
+  }
+  if (e.altKey) return;
+  if (k === 'escape' && stroke) return drop();
+  if (k === '[') return setSize(st.size - 2);
+  if (k === ']') return setSize(st.size + 2);
+  const t = TOOLS.find(t => t[2].toLowerCase() === k);
+  if (t) { e.preventDefault(); setTool(t[0]); }
+});
+addEventListener('paste', e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); place(f); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) place(f); });
+
+// ---------- Mở máy ----------
+const tall = innerWidth < innerHeight * .8;
+setPaper(tall ? 1200 : 1600, tall ? 1600 : 1200);
+const ro = new ResizeObserver(fit); ro.observe($('stage'));
+sync();
+(async () => {
+  try {
+    const b = await store('readonly', s => s.get('tranh'));
+    if (!b) return;
+    const im = await createImageBitmap(b);
+    if (past.length || stroke) return;
+    setPaper(im.width, im.height); M.drawImage(im, 0, 0);
+  } catch {}
+})();
+}
+</script>
+</body>
+</html>
