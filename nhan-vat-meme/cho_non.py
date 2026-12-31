@@ -4,7 +4,7 @@ from PIL import Image
 from ve import cat
 Z = 2; H, W = 923 * Z, 736 * Z; K = (14, 14, 16); TR = (255, 255, 255); NON = (38, 46, 78); NON2 = (26, 32, 56)
 class Ve:
-    def __init__(s, seed=4): s.r = np.random.default_rng(seed); s.a = np.zeros((H, W, 4), 'uint8')
+    def __init__(s, seed=4, w=W): s.r = np.random.default_rng(seed); s.a = np.zeros((H, w, 4), 'uint8')
     def q(s, p, j, soft=True):
         p = np.array(p, float); c = cat(p) if soft and len(p) > 2 else p; d = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; m = max(4, int(d[-1] / 3.5)); u = np.linspace(0, d[-1], m); c = np.stack([np.interp(u, d, c[:, i]) for i in (0, 1)], 1); k = np.arange(0, m + 5, 5)
         return (c + np.stack([np.interp(np.arange(m), k, s.r.normal(0, j, len(k))) for _ in 'xy'], 1)) * Z
@@ -26,8 +26,9 @@ def may(s):
     for i in range(4):
         for k in range(3):
             P = lambda u, v: (A * (1 - u) + B * u) * (1 - v) + (C * (1 - u) + D * u) * v; u0, u1, v0, v1 = i / 4 + .015, (i + 1) / 4 - .02, k / 3 + .05, (k + 1) / 3 - .06; s.f([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], (92, 92, 100), .3, False)
-def cho(s):
+def cho(s, kin=False):                                           # kin: khép thân cho bản cắt rời
     than = [(478, 392), (530, 409), (580, 431), (640, 467), (682, 511), (716, 570), (750, 640)]; dau = [(150, 500), (145, 530), (152, 558), (168, 573), (179, 590), (188, 607), (206, 617), (224, 621), (234, 625), (246, 638), (264, 647), (284, 648), (300, 640)]; cam = [(300, 640), (320, 646), (350, 641), (380, 629), (400, 617), (413, 611)]; ban = [(413, 611), (500, 634), (600, 658), (750, 692)]
+    if kin: than[-1:] = [(744, 622), (762, 668), (758, 696), (738, 704)]; ban[-1:] = [(690, 684), (738, 704)]
     s.f([(150, 480), (300, 380), (440, 350)] + than + ban[::-1] + cam[::-1] + dau[::-1], TR, 0); s.l(than, 6, j=1.); s.long(than, 13, 3, 13); s.l(ban, 5.5, j=1.); s.l(dau, 6, j=.7); s.l(cam, 5.5, j=.6); s.long(dau[:4], 9, 2.4, 8, -1)
     s.l([(600, 490), (628, 540), (636, 600), (622, 652)], 3, j=1., vot=.7); s.l([(470, 470), (486, 520), (476, 566)], 2.6, j=1., vot=.7); s.l([(500, 500), (512, 540)], 2.4, vot=.6)
     # tai lòi dưới nón
@@ -55,4 +56,5 @@ def non(s):
     s.l([(118, 330), (148, 296), (180, 274)], 3, (92, 104, 146), .7, vot=.7)
 if __name__ == '__main__':
     s = Ve(); s.a[:] = (232, 229, 218, 255); nen(s); cho(s); non(s); may(s); Image.fromarray(s.a[..., :3]).save('cho-non.png')
-    t = Ve(); cho(t); non(t); Image.fromarray(t.a).crop((60 * Z, 210 * Z, W, 710 * Z)).save('cho-non-trong-suot.png')
+    t = Ve(w=800 * Z); cho(t, True); non(t); a = t.a; ys, xs = np.nonzero(a[..., 3]); a = np.pad(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], ((50, 50), (50, 50), (0, 0))); Image.fromarray(a).save('cho-non-trong-suot.png')
+    m = cv2.GaussianBlur(cv2.dilate(a[..., 3], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))), (0, 0), 1.5); v = np.dstack([np.full_like(m, 255)] * 3 + [m]); Image.alpha_composite(Image.fromarray(v), Image.fromarray(a)).save('cho-non-sticker.png')
