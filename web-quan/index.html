@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Quán mẫu đặt món</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{color-scheme:light}body{font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;background:#fff;color:#2a1208;padding-bottom:110px}
+header{background:#ffc42e;overflow:hidden}.in{max-width:760px;margin:0 auto;padding:0 20px}.hero{display:grid;grid-template-columns:1fr 38%;align-items:end;gap:8px;padding-top:36px}
+h1{font-size:clamp(44px,13vw,92px);font-weight:800;line-height:1;letter-spacing:-.03em;color:#c81e12}.hero p{margin:14px 0 32px;max-width:26ch}.hero svg{width:100%;display:block;margin-bottom:-14px}
+h2{font-size:26px;font-weight:800;line-height:1.2;margin:34px 0 6px}.it{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eadfce}.it svg{width:54px;height:66px}.it b{display:block;font-weight:600;line-height:1.3}
+.q{display:flex;align-items:center;gap:4px}button{font:600 17px "Be Vietnam Pro",system-ui;border:0;cursor:pointer;border-radius:10px;min-height:46px;color:inherit}.q button{width:46px;font-size:24px;background:#ffe7a6}.q button:disabled{visibility:hidden}.q output{min-width:26px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{position:fixed;inset:auto 0 0;background:#2a1208;color:#fff;transform:translateY(110%);transition:transform .25s}.bar.on{transform:none}.bar .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px max(14px,env(safe-area-inset-bottom))}.bar b{font-size:20px;display:block;line-height:1.2}.go{background:#ffc42e;color:#2a1208;padding:0 22px}
+dialog{width:min(520px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border:0;padding:22px 20px;border-radius:18px 18px 0 0;color:inherit}dialog::backdrop{background:#2a1208b3}dialog h2{margin:0 0 12px}label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #a08f7f;border-radius:10px;background:#fff;color:inherit}fieldset{border:0;padding:0;display:flex;gap:22px}fieldset label{font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px;margin:0}input[type=radio]{width:20px;height:20px;accent-color:#c81e12}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff3d1;padding:12px 14px;border-radius:10px;margin:14px 0}.row{display:flex;gap:10px}.row .go{flex:1;background:#c81e12;color:#fff}.x{background:#eee4d6;padding:0 18px}#st{min-height:26px;margin-top:8px}:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}footer{margin-top:34px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head><body>
+<header><div class="in hero"><div><h1 id="ten"></h1><p id="mota"></p></div><div id="ly"></div></div></header>
+<main class="in" id="menu"></main><footer class="in" id="chan"></footer>
+<div class="bar" id="bar"><div class="in"><div><span id="sl"></span><b id="tong"></b></div><button class="go" id="mo">Xem đơn</button></div></div>
+<dialog id="d" aria-labelledby="dt"><h2 id="dt">Đơn của bạn</h2><fieldset><label><input type="radio" name="k" value="Giao tận nơi" checked>Giao tận nơi</label><label><input type="radio" name="k" value="Tới lấy">Tới lấy</label></fieldset>
+<div id="dc"><label for="a">Địa chỉ</label><input type="text" id="a" autocomplete="street-address"></div><label for="g">Ghi chú</label><input type="text" id="g" placeholder="Ít đá, ít đường"><pre id="tin"></pre><div class="row"><button class="x" id="dong">Đóng</button><button class="go" id="gui"></button></div><p id="st" role="status"></p></dialog>
+<script>
+// ===== SỬA Ở ĐÂY CHO TỪNG QUÁN =====
+const QUAN={ten:"Nhà Hẻm",moTa:"Cà phê và trà, giao quanh xóm. Chọn món rồi gửi đơn qua Zalo.",
+ zalo:"", // số Zalo của quán, ví dụ "0901234567". Để trống thì chỉ chép đơn
+ chan:"Trang mẫu. Tên quán, món và giá là tự đặt.",
+ menu:[["Cà phê",[["Cà phê sữa đá",22000,"#8a4f24","#f3dfc0"],["Cà phê đen đá",18000,"#2b1509","#2b1509"],["Bạc xỉu",25000,"#a8703f","#fbf0dc"]]],
+ ["Trà",[["Trà đào",30000,"#e8832a","#f6b04a"],["Trà vải",30000,"#e9a7a0","#f7d3cb"],["Trà tắc",15000,"#d99a1c","#f0c53c"]]],
+ ["Đá xay",[["Cacao đá xay",35000,"#6b3a22","#8d5636"],["Matcha đá xay",38000,"#7da04a","#b9cf86"]]]]};
+// ===================================
+const $=i=>document.getElementById(i),vnd=n=>n.toLocaleString("vi-VN")+"đ",gio=new Map();
+const ly=(a,b)=>`<svg viewBox="0 0 108 132" aria-hidden="true"><path d="M70 2 58 120" stroke="#c81e12" stroke-width="6" stroke-linecap="round"/><path d="M17 34h74l-9 88a7 7 0 0 1-7 6H33a7 7 0 0 1-7-6z" fill="${a}"/><path d="M21.500 78h65l-4.500 44a7 7 0 0 1-7 6H33a7 7 0 0 1-7-6z" fill="${b}"/><g fill="#fff" opacity=".42"><rect x="30" y="40" width="21" height="21" rx="4" transform="rotate(-9 40 50)"/><rect x="56" y="44" width="21" height="21" rx="4" transform="rotate(13 66 54)"/></g><path d="M12 20h84L86 124a7 7 0 0 1-7 6H29a7 7 0 0 1-7-6z" fill="#fff" fill-opacity=".16" stroke="#2a1208" stroke-width="3.500" stroke-linejoin="round"/></svg>`;
+document.title=QUAN.ten+" | Đặt món";$("ten").textContent=QUAN.ten;$("mota").textContent=QUAN.moTa;$("chan").textContent=QUAN.chan;
+const m0=QUAN.menu[0][1][0];$("ly").innerHTML=ly(m0[2],m0[3]);$("gui").textContent=QUAN.zalo?"Chép đơn, mở Zalo":"Chép đơn";
+for(const[n,ms]of QUAN.menu){const h=document.createElement("h2");h.textContent=n;$("menu").append(h);
+ for(const[t,g,a,b]of ms){const r=document.createElement("div");r.className="it";r.innerHTML=ly(a,b)+`<div><b></b><span>${vnd(g)}</span></div><div class="q"><button disabled>−</button><output></output><button>+</button></div>`;
+ r.querySelector("b").textContent=t;const[x,y]=r.querySelectorAll("button"),o=r.querySelector("output");x.ariaLabel="Bớt "+t;y.ariaLabel="Thêm "+t;
+ const f=k=>{const s=(gio.get(t)?.s||0)+k;s>0?gio.set(t,{s,g}):gio.delete(t);o.textContent=s||"";x.disabled=!s;ve()};x.onclick=()=>f(-1);y.onclick=()=>f(1);$("menu").append(r)}}
+const tong=()=>[...gio.values()].reduce((s,v)=>s+v.s*v.g,0);
+function ve(){const c=[...gio.values()].reduce((s,v)=>s+v.s,0);$("bar").classList.toggle("on",c>0);$("bar").inert=!c;$("sl").textContent=c+" món";$("tong").textContent=vnd(tong())}
+function tin(){const k=document.querySelector("[name=k]:checked").value,giao=k!="Tới lấy";$("dc").hidden=!giao;const l=["Đặt món "+QUAN.ten,...[...gio].map(([t,v])=>`${v.s} x ${t}: ${vnd(v.s*v.g)}`),"Tổng: "+vnd(tong())+(giao?" (chưa gồm phí giao)":""),k+(giao&&$("a").value.trim()?": "+$("a").value.trim():"")];if($("g").value.trim())l.push("Ghi chú: "+$("g").value.trim());$("tin").textContent=l.join("\n")}
+$("mo").onclick=()=>{$("st").textContent="";tin();$("d").showModal()};$("dong").onclick=()=>$("d").close();$("d").oninput=tin;
+$("gui").onclick=async()=>{if(!$("dc").hidden&&!$("a").value.trim()){$("st").textContent="Bạn nhập địa chỉ giao giúp quán nhé.";$("a").focus();return}
+ let ok=true;try{await navigator.clipboard.writeText($("tin").textContent)}catch{const s=getSelection();s.selectAllChildren($("tin"));ok=document.execCommand("copy")}
+ $("st").textContent=ok?(QUAN.zalo?"Đã chép. Dán vào Zalo rồi gửi.":"Đã chép đơn."):"Nhấn giữ vào đơn để chép.";if(ok&&QUAN.zalo)location.href="https://zalo.me/"+QUAN.zalo};
+ve();
+</script></body></html>
