@@ -1,0 +1,62 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><canvas id=c width=1080 height=1920></canvas><script>
+const x=c.getContext('2d'),W=1080,H=1920,F='Inter Display, Inter',G='#0f3b30',G2='#0a2a22',P='#f7c6d0',WX='#fbf3df',WXD='#e6d6b4',R='#e8402a',Y='#ffc83d',INK='#10201b';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=t=>1-(1-cl(t))**3,lp=(a,b,t)=>a+(b-a)*t;
+const back=t=>{t=cl(t)-1;return 1+2.1*t**3+1.1*t*t};
+function rr(X,Y0,w,h,r,f){x.beginPath();x.roundRect(X,Y0,w,h,r);x.fillStyle=f;x.fill()}
+function room(t){x.fillStyle=G;x.fillRect(0,0,W,H);x.fillStyle=G2;x.fillRect(0,1420,W,500);x.fillStyle='#174d3f';x.fillRect(0,1420,W,12)}
+function flame(X,Y0,s,t){const k=Math.sin(t*9)*5+Math.sin(t*23)*3,h=120*s;
+ const g=x.createRadialGradient(X,Y0-50*s,10,X,Y0-50*s,420*s);g.addColorStop(0,'rgba(255,200,61,.42)');g.addColorStop(1,'rgba(255,200,61,0)');x.fillStyle=g;x.fillRect(X-450*s,Y0-500*s,900*s,900*s);
+ for(const[q,col]of[[1,'#ff9a2e'],[.68,Y],[.36,'#fffbe6']]){x.beginPath();x.moveTo(X,Y0+6);x.bezierCurveTo(X-46*s*q,Y0-20*s*q,X-26*s*q+k*.4,Y0-70*s*q,X+k*q,Y0-h*q);x.bezierCurveTo(X+26*s*q+k*.4,Y0-70*s*q,X+46*s*q,Y0-20*s*q,X,Y0+6);x.fillStyle=col;x.fill()}}
+function smoke(X,Y0,s,t){x.strokeStyle='rgba(255,255,255,.55)';x.lineCap='round';x.lineWidth=12*s;x.beginPath();for(let i=0;i<=40*cl(t*1.6);i++){const y=Y0-i*7*s,q=X+Math.sin(i*.28-t*4)*i*1.1*s;i?x.lineTo(q,y):x.moveTo(q,y)}x.stroke()}
+// jar seen from the side, cut open. fill 0..1 wax level, tun 0..1 tunnel depth
+function jar(X,Y0,s,{fill=.8,tun=0,lit=1,t=0,sm=-1,mark=0}){const w=460*s,h=560*s,L=X-w/2,B=Y0+h;
+ x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(X+24*s,B+6,w*.56,26*s,0,0,7);x.fill();
+ rr(L,Y0,w,h,[18*s,18*s,54*s,54*s],'rgba(255,255,255,.17)');
+ const top=B-26*s-(h-60*s)*fill,iw=w-44*s,il=X-iw/2,ib=B-24*s;
+ x.save();x.beginPath();x.roundRect(il,top,iw,ib-top,[6*s,6*s,40*s,40*s]);x.clip();
+ x.fillStyle=WX;x.fillRect(il,top,iw,ib-top);x.fillStyle=WXD;x.fillRect(il+iw*.82,top,iw*.18,ib-top);
+ let py=top+16*s,pw=iw;
+ if(tun>0){const tw=iw*.36,d=(ib-top)*.74*tun;pw=tw;py=top+d;x.fillStyle='#5d4a2c';x.beginPath();x.moveTo(X-tw/2-22*s,top-4);x.quadraticCurveTo(X-tw/2,top+20*s,X-tw/2,top+60*s*tun);x.lineTo(X-tw/2,py);x.quadraticCurveTo(X,py+46*s,X+tw/2,py);x.lineTo(X+tw/2,top+60*s*tun);x.quadraticCurveTo(X+tw/2,top+20*s,X+tw/2+22*s,top-4);x.fill();
+  if(mark>0){x.globalAlpha=mark;x.strokeStyle=R;x.lineWidth=9*s;for(const[a,b]of[[il,X-tw/2-6*s],[X+tw/2+6*s,il+iw]]){x.save();x.beginPath();x.rect(a,top,b-a,d);x.clip();for(let i=-20;i<40;i++){x.beginPath();x.moveTo(a-200*s+i*34*s,top+d);x.lineTo(a-200*s+i*34*s+d,top);x.stroke()}x.restore()}x.globalAlpha=1}}
+ x.fillStyle='rgba(255,186,60,.8)';x.beginPath();x.ellipse(X,py,pw/2,20*s,0,0,7);x.fill();x.restore();
+ x.strokeStyle='#2a1d12';x.lineWidth=9*s;x.beginPath();x.moveTo(X,py+4*s);x.lineTo(X,py-46*s);x.stroke();
+ if(lit)flame(X,py-40*s,s*.95,t);if(sm>=0)smoke(X,py-54*s,s,sm);
+ x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=7*s;x.beginPath();x.roundRect(L,Y0,w,h,[18*s,18*s,54*s,54*s]);x.stroke();
+ x.fillStyle='rgba(255,255,255,.4)';x.beginPath();x.roundRect(L+20*s,Y0+40*s,16*s,h*.6,8*s);x.fill()}
+function above(X,Y0,r,p,t,lit){ // jar from above, pool radius p
+ x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.arc(X+22,Y0+26,r+24,0,7);x.fill();
+ for(const[q,col]of[[r+24,'#cfe3da'],[r+6,'#7fa598'],[r,WX]]){x.beginPath();x.arc(X,Y0,q,0,7);x.fillStyle=col;x.fill()}
+ x.save();x.beginPath();x.arc(X,Y0,r,0,7);x.clip();x.beginPath();for(let a=0;a<=6.3;a+=.1){const q=r*p*(1+.025*Math.sin(a*5+t*2)*(p<.98));x.lineTo(X+q*Math.cos(a),Y0+q*Math.sin(a))}x.fillStyle='#ffbf47';x.fill();
+ x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(X-r*p*.42,Y0-r*p*.42,r*p*.2,r*p*.08,-.8,0,7);x.fill();x.restore();
+ if(lit){const g=x.createRadialGradient(X,Y0,5,X,Y0,230);g.addColorStop(0,'rgba(255,250,220,1)');g.addColorStop(.25,'rgba(255,220,110,.8)');g.addColorStop(1,'rgba(255,200,61,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y0,230,0,7);x.fill()}
+ x.fillStyle='#2a1d12';x.beginPath();x.arc(X,Y0,13,0,7);x.fill()}
+function tag(s,X,Y0,bg,fg,k,z=46){if(k<=0)return;x.save();x.translate(X,Y0);x.scale(back(k),back(k));x.font=`700 ${z}px ${F}`;const w=x.measureText(s).width+56;rr(-w/2,-z*.85,w,z*1.7,z*.85,bg);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(s,0,2);x.restore()}
+function moon(t,d){rr(130,640,330,420,20,'#f2ece0');rr(150,660,290,380,8,'#142b52');x.fillStyle='#fdf3c8';x.beginPath();x.arc(lp(210,380,cl(t/d)),lp(820,730,cl(t/d)),44,0,7);x.fill();x.fillStyle='#fff';for(const[a,b]of[[190,700],[400,880],[260,940],[330,690]]){x.beginPath();x.arc(a,b,5,0,7);x.fill()}x.fillStyle='#f2ece0';x.fillRect(288,650,14,400);x.fillRect(140,845,310,14)}
+const S={
+ tunnel(t,d){const z=1+.05*t/d;x.save();x.translate(540,1140);x.scale(z,z);x.translate(-540,-1140);jar(540,780,1.14,{fill:.86,tun:lp(.45,1,ez(t/1.7)),t,mark:cl((t-2.2)*3)});x.restore();tag('Wasted wax',540,1480,R,'#fff',(t-2.4)*4,56)},
+ night(t,d){moon(t,d);jar(740,820,1.0,{fill:.86,t});tag('Night one',300,1130,P,INK,(t-.35)*4,52)},
+ even(t,d){jar(540,780,1.14,{fill:lp(.86,.4,ez(t/d)),t});tag('No wax left on the glass',540,1480,Y,INK,(t-1.2)*4,50)},
+ split(t,d){x.fillStyle='#7c2233';x.fillRect(0,0,540,1420);x.fillStyle='#551522';x.fillRect(0,1420,540,500);jar(270,860,.94,{fill:.84,tun:ez(t/1.2),t,lit:t<1.1,sm:t-1.1});jar(810,860,.94,{fill:lp(.84,.45,ez(t/1.6)),t});x.fillStyle='#fff';x.fillRect(536,640,8,1280);tag('Out too early',270,1490,'#fff','#7c2233',(t-1)*4,44);tag('Burned to the edge',810,1490,Y,INK,(t-1.25)*4,40)},
+ snuff(t,d){jar(540,780,1.14,{fill:.86,tun:.3,t,lit:t<.75,sm:t-.75});tag('20 minutes a night',540,1480,'#fff',INK,(t-.2)*4,50);if(t>1.2){const k=ez((t-1.2)*4);x.strokeStyle=R;x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(265,1480);x.lineTo(lp(265,815,k),1480);x.stroke()}}
+};
+function card(t){ // burn card out of the box
+ const k=back(t/.6);x.save();x.translate(540,lp(1250,985,k));x.rotate(-.05);rr(-235,-300,470,600,24,'#fff');x.fillStyle=INK;x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 58px ${F}`;x.fillText('First burn',0,-200);
+ x.lineWidth=12;x.strokeStyle=INK;x.beginPath();x.arc(0,-20,120,0,7);x.stroke();x.fillStyle='#ffbf47';x.beginPath();x.arc(0,-20,lp(20,112,ez((t-.5)/1.2)),0,7);x.fill();x.fillStyle=INK;x.beginPath();x.arc(0,-20,9,0,7);x.fill();x.font=`600 38px ${F}`;x.fillText('Melt to the edge',0,165);x.restore();
+ rr(250,1180,580,300,14,P);x.fillStyle='#e8a9b6';x.fillRect(250,1180,580,34);x.fillStyle=INK;x.font=`800 64px ${F}`;x.textAlign='center';x.fillText(pack.brand,540,1360)}
+function cap(T,a,b){const w=pack.words.filter(q=>q[1]>=a-.05&&q[1]<b);const gs=[];let g=[];for(const q of w){g.push(q);if(/[.,]$/.test(q[0])||g.length>=9){gs.push(g);g=[]}}if(g.length)gs.push(g);
+ let cur=gs[0];for(const q of gs)if(T>=q[0][1]-.06)cur=q;if(!cur)return;
+ let z=98;x.font=`800 ${z}px ${F}`;const lines=[[]];let lw=0;for(const q of cur){const m=x.measureText(q[0]+' ').width;if(lw+m>900&&lw){lines.push([]);lw=0}lines.at(-1).push([q,m]);lw+=m}
+ x.textBaseline='alphabetic';x.textAlign='left';const pop=T<a+.12&&a!==pack.body[0]?1:back((T-cur[0][1]+.06)/.16)*.06+.94;
+ x.save();x.translate(540,lines.length>2?476:430);x.scale(pop,pop);lines.forEach((l,i)=>{let X=-l.reduce((s,q)=>s+q[1],0)/2+12;const yy=(i-(lines.length-1)/2)*108+34;for(const[q,m]of l){x.fillStyle=T>=q[1]&&T<q[2]+.1?Y:'#fff';x.fillText(q[0],X,yy);X+=m}});x.restore()}
+let pack;window.END=1.9;
+window.dur=i=>{const h=pack.hooks[i].t;return h[1]-h[0]+pack.body[1]-pack.body[0]+END};
+window.draw=(i,t)=>{const h=pack.hooks[i],hd=h.t[1]-h.t[0],bd=pack.body[1]-pack.body[0];x.setTransform(1,0,0,1,0,0);room(t);
+ if(t<hd){S[h.scene](t,hd);cap(h.t[0]+t,...h.t)}
+ else if(t<hd+bd){const b=t-hd,T=pack.body[0]+b;
+  if(T<18.45){above(540,1020,330,lp(.22,.5,ez(b/1.8)),t,1)}
+  else if(T<21.97){const q=T-18.45;above(540,1020,330,lp(.5,1,ez(q/1.9)),t,T<21.2);if(T>=21.2)smoke(540,1005,1.2,T-21.2);tag('Now you can blow it out',540,1475,Y,INK,(q-2)*4,48)}
+  else card(T-21.97);
+  cap(T,...pack.body)}
+ else{const e=t-hd-bd;x.fillStyle=P;x.fillRect(0,0,W,H);jar(540,640,1,{fill:.7,t});x.fillStyle=INK;x.textAlign='center';x.textBaseline='alphabetic';x.font=`800 150px ${F}`;x.fillText(pack.brand,540,500);tag(pack.cta,540,1330,INK,'#fff',.4+e*4,58)}
+ x.font=`500 32px ${F}`;const n=pack.note,nw=x.measureText(n).width+40;rr(540-nw/2,262,nw,52,26,'rgba(0,0,0,.45)');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(n,540,289)};
+</script>
