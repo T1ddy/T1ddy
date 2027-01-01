@@ -3,6 +3,7 @@
 One product, one ad, five openings. Only the opening changes, so the client can see which one works.
 
 - `samples/` five finished ads for a made-up candle brand
+- `samples/vi-da-ca-phe.mp4` a Vietnamese sample for a made-up iced coffee brand (`studio/vi.html`, `node render-vi.js`)
 - `studio/` the renderer
 - `site/` the page to send to brands
 - `board/` the private work board (its data is stored with the page, not here)
